@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Учебный портал — 02ИМо8581</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS: DARKNESS (DEFAULT) & LIGHT THEME
+       ========================================================= */
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #111114;
+      --bg-elevated: #17171c;
+      --bg-hover: #1f1f26;
+      --bg-input: #0d0d10;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #7c3aed;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(124, 58, 237, 0.15);
+      --accent-glow: rgba(124, 58, 237, 0.35);
+      --grid-dot: rgba(255, 255, 255, 0.12);
+      --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.45);
+      --glass-bg: rgba(17, 17, 20, 0.85);
+    }
+
+    html.light {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --bg-input: #f8fafc;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-2: #7c3aed;
+      --accent-soft: rgba(99, 102, 241, 0.1);
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --grid-dot: rgba(15, 23, 42, 0.14);
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Semantic Utility Classes */
+    .bg-base { background-color: var(--bg-base); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-elevated { background-color: var(--bg-elevated); }
+    .bg-input { background-color: var(--bg-input); }
+    .bg-glass { background-color: var(--glass-bg); backdrop-filter: blur(14px); }
+    .border-subtle { border-color: var(--border-subtle); }
+    .border-strong { border-color: var(--border-strong); }
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 4px 18px var(--accent-glow);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-accent:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 26px var(--accent-glow);
+    }
+    .btn-accent:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background-color: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn-ghost:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .input-field {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .input-field::placeholder { color: var(--text-muted); }
+
+    /* =========================================================
+       ANIMATIONS & MICRO-INTERACTIONS
+       ========================================================= */
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(35px, -28px) scale(1.06); }
+      66% { transform: translate(-25px, 22px) scale(0.95); }
+    }
+    .animate-orb { animation: floatOrb 13s ease-in-out infinite; }
+    .animate-orb-delayed { animation: floatOrb 16s ease-in-out infinite reverse; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal { animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake { animation: shakeError 0.38s ease-in-out; }
+
+    /* Smooth Accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-content.open { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+    .chevron-rotate { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .chevron-rotate.open { transform: rotate(180deg); }
+
+    /* Nav Active Pill */
+    .nav-item {
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-item.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+
+    /* Welcome Grid Mesh */
+    .welcome-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    html.light .welcome-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    }
+
+    /* Whiteboard Dot Grid */
+    .board-container {
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      touch-action: none;
+      user-select: none;
+    }
+
+    /* Resize Handle on Whiteboard */
+    .wb-resize-handle {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #6366f1;
+      border: 2px solid #ffffff;
+      cursor: nwse-resize;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .wb-item-selected .wb-resize-handle { opacity: 1; }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.45); }
+
+    /* Toast Container */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container"></div>
+
+  <!-- =========================================================
+       AUTH / WELCOME SCREEN OVERLAY
+       ========================================================= -->
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-base welcome-grid overflow-hidden">
+    <!-- Ambient Drifting Glow Orbs -->
+    <div class="pointer-events-none absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-25 animate-orb" style="background: radial-gradient(circle, #7c3aed, transparent 70%);"></div>
+    <div class="pointer-events-none absolute -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-20 animate-orb-delayed" style="background: radial-gradient(circle, #6366f1, transparent 70%);"></div>
+
+    <!-- Step 1: Welcome Hero -->
+    <div id="welcome-step" class="relative z-10 w-full max-w-2xl text-center animate-fade-up">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono-code font-medium mb-6 border border-subtle bg-surface text-secondary shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span>
+        02ИМо8581
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5 text-primary">
+        Добро пожаловать на сайт для группы <span class="bg-gradient-to-r from-violet-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">«02ИМо8581»</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-secondary max-w-lg mx-auto mb-10 leading-relaxed">
+        Единое учебное пространство для конспектов, презентаций, скриншотов, совместной интерактивной доски и обсуждения тем в реальном времени.
+      </p>
+
+      <button id="btn-start" class="btn-accent px-8 py-4 rounded-2xl font-semibold text-base inline-flex items-center gap-2.5 cursor-pointer">
+        <span>Приступим!</span>
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Step 2: Login / Admin Card -->
+    <div id="login-step" class="hidden relative z-10 w-full max-w-md animate-fade-up">
+      <div class="card-surface rounded-3xl p-7 sm:p-8">
+        <!-- Standard Mode Header -->
+        <div id="login-header-standard" class="mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-violet-400">02ИМо8581</span>
+            <button id="btn-back-welcome" type="button" class="text-xs text-muted hover:text-primary transition cursor-pointer">← Назад</button>
+          </div>
+          <h2 class="text-2xl font-bold text-primary">Вход на портал</h2>
+          <p class="text-sm text-secondary mt-1">Выберите роль, введите ФИО и ключ доступа.</p>
+        </div>
+
+        <!-- Admin Mode Header -->
+        <div id="login-header-admin" class="hidden mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+              Панель администратора
+            </span>
+            <button id="btn-back-standard" type="button" class="text-xs text-muted hover:text-primary transition cursor-pointer">Назад к обычному входу</button>
+          </div>
+          <h2 class="text-2xl font-bold text-primary">Вход админу</h2>
+          <p class="text-sm text-secondary mt-1">Управление каталогами, записями и доступом участников.</p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <!-- Role Toggle Pills -->
+          <div id="role-switcher-wrap">
+            <label class="block text-xs font-medium text-secondary mb-2">Кто вы?</label>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-input border border-subtle">
+              <button type="button" data-role="student" class="role-btn py-2.5 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 bg-violet-500/20 text-violet-400 border border-violet-500/30 cursor-pointer">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                Ученик
+              </button>
+              <button type="button" data-role="teacher" class="role-btn py-2.5 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 text-secondary hover:text-primary border border-transparent cursor-pointer">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                Преподаватель
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Name -->
+          <div>
+            <label for="input-fullname" class="block text-xs font-medium text-secondary mb-1.5">ФИО</label>
+            <input id="input-fullname" type="text" required placeholder="Иванов Иван Иванович" class="input-field w-full px-4 py-3 rounded-xl text-sm" />
+          </div>
+
+          <!-- Access Key -->
+          <div>
+            <label id="label-key" for="input-key" class="block text-xs font-medium text-secondary mb-1.5">Ключ доступа</label>
+            <input id="input-key" type="password" required placeholder="Введите ключ доступа" class="input-field w-full px-4 py-3 rounded-xl text-sm font-mono-code" />
+          </div>
+
+          <!-- Error Box -->
+          <div id="login-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/25 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span id="login-error-text">Неверный ключ доступа</span>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="btn-accent w-full py-3 rounded-xl font-semibold text-sm cursor-pointer flex items-center justify-center gap-2">
+            <span>Войти на портал</span>
+          </button>
+        </form>
+
+        <!-- Admin Switch Button -->
+        <div id="admin-switch-wrap" class="mt-5 pt-5 border-t border-subtle">
+          <button id="btn-switch-admin" type="button" class="btn-ghost w-full py-2.5 rounded-xl text-xs font-medium text-secondary hover:text-primary inline-flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="shield" class="w-4 h-4 text-rose-400"></i>
+            Вход админу
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BANNED ACCESS OVERLAY
+       ========================================================= -->
+  <div id="banned-overlay" class="hidden fixed inset-0 z-[75] bg-base/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="card-surface max-w-md w-full rounded-3xl p-8 text-center animate-modal">
+      <div class="w-16 h-16 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-5 border border-rose-500/25">
+        <i data-lucide="ban" class="w-8 h-8"></i>
+      </div>
+      <h2 class="text-xl font-bold text-primary mb-2">Доступ ограничен администратором</h2>
+      <p class="text-sm text-secondary mb-6">
+        Ваш аккаунт на учебном портале группы «02ИМо8581» был заблокирован. Для восстановления доступа обратитесь к администратору.
+      </p>
+      <button id="btn-banned-logout" class="btn-ghost px-5 py-2.5 rounded-xl text-sm font-medium cursor-pointer">
+        Выйти из аккаунта
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL
+       ========================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-glass border-b border-subtle">
+      <div class="flex items-center gap-3">
+        <button id="btn-mobile-menu" class="p-2 rounded-xl btn-ghost cursor-pointer" aria-label="Меню">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm font-mono-code tracking-tight">02ИМо8581</span>
+          <span class="online-pill inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Онлайн
+          </span>
+        </div>
+      </div>
+      <button id="btn-theme-mobile" class="p-2 rounded-xl btn-ghost cursor-pointer" aria-label="Сменить тему">
+        <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden text-amber-400"></i>
+        <i data-lucide="moon" class="w-4 h-4 theme-icon-moon text-violet-400"></i>
+      </button>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-surface border-r border-subtle flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-subtle flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white font-mono-code font-bold text-sm shadow-lg shadow-violet-500/25">
+            02
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm font-mono-code tracking-tight text-primary">02ИМо8581</span>
+              <span class="online-pill inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Онлайн
+              </span>
+            </div>
+            <p class="text-[11px] text-muted">Учебный портал</p>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="lg:hidden p-1.5 rounded-lg text-muted hover:text-primary cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="p-3 space-y-1">
+        <button data-tab="catalog" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-secondary hover:text-primary cursor-pointer">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Каталог предметов</span>
+        </button>
+        <button data-tab="whiteboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-secondary hover:text-primary cursor-pointer">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Общая доска</span>
+        </button>
+        <button data-tab="qa" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-secondary hover:text-primary cursor-pointer">
+          <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+          <span>Вопрос-Ответ</span>
+          <span id="nav-qa-count" class="ml-auto text-[11px] font-mono-code px-2 py-0.5 rounded-full bg-elevated text-muted">0</span>
+        </button>
+        <button data-tab="members" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-secondary hover:text-primary cursor-pointer">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Участники</span>
+          <span id="nav-members-count" class="ml-auto text-[11px] font-mono-code px-2 py-0.5 rounded-full bg-elevated text-muted">0</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Subjects Quick List -->
+      <div class="px-4 pt-3 pb-2 flex items-center justify-between border-t border-subtle mt-1">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Предметы</span>
+          <span id="sidebar-subjects-count" class="text-[11px] font-mono-code font-semibold px-1.5 py-0.5 rounded-md bg-elevated text-secondary">0</span>
+        </div>
+        <button id="btn-sidebar-add-subject" title="Создать предмет" class="w-6 h-6 rounded-lg bg-elevated hover:bg-violet-500/20 hover:text-violet-400 flex items-center justify-center text-secondary transition cursor-pointer">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <div class="px-3 pb-2">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="sidebar-subject-search" type="text" placeholder="Поиск предмета..." class="input-field w-full pl-8 pr-3 py-1.5 rounded-lg text-xs" />
+        </div>
+      </div>
+
+      <div id="sidebar-subjects-list" class="flex-1 overflow-y-auto px-3 pb-3 space-y-1">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-subtle bg-elevated/40 space-y-2.5">
+        <div class="flex items-center gap-2.5 px-1">
+          <div id="user-avatar" class="w-9 h-9 rounded-xl bg-violet-500/20 text-violet-400 border border-violet-500/30 flex items-center justify-center font-bold text-xs shrink-0">
+            --
+          </div>
+          <div class="min-w-0 flex-1">
+            <div id="user-fullname" class="text-xs font-semibold text-primary truncate">Загрузка...</div>
+            <div id="user-role-badge" class="mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-theme-toggle" class="btn-ghost py-1.5 px-2.5 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="sun" class="w-3.5 h-3.5 theme-icon-sun hidden text-amber-400"></i>
+            <i data-lucide="moon" class="w-3.5 h-3.5 theme-icon-moon text-violet-400"></i>
+            <span id="theme-label">Светлая</span>
+          </button>
+          <button id="btn-logout" class="btn-ghost py-1.5 px-2.5 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/10 flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Выйти</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <main class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- Readonly Banner -->
+      <div id="readonly-banner" class="hidden bg-amber-500/15 border-b border-amber-500/25 px-4 py-2.5 text-xs text-amber-400 flex items-center justify-center gap-2">
+        <i data-lucide="eye" class="w-4 h-4 shrink-0"></i>
+        <span>Режим только чтения: администратор ограничил создание и редактирование записей.</span>
+      </div>
+
+      <!-- TAB 1: CATALOG -->
+      <section id="tab-catalog" class="tab-panel flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto"></section>
+
+      <!-- TAB 2: WHITEBOARD (Miro-style) -->
+      <section id="tab-whiteboard" class="tab-panel hidden flex-1 flex flex-col h-[calc(100vh-56px)] lg:h-screen relative overflow-hidden">
+        <!-- Interactive Infinite Canvas -->
+        <div id="wb-viewport" class="board-container flex-1 relative overflow-hidden cursor-default">
+          <div id="wb-world" class="absolute top-0 left-0 origin-top-left" style="width: 5000px; height: 5000px;">
+            <svg id="wb-svg-layer" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 5000 5000"></svg>
+            <div id="wb-items-layer" class="absolute inset-0 w-full h-full"></div>
+          </div>
+        </div>
+
+        <!-- Floating Context Mini-Bar (when an item is selected) -->
+        <div id="wb-context-bar" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-2 rounded-2xl bg-glass border border-subtle shadow-2xl text-xs">
+          <span id="wb-ctx-author" class="text-muted pr-2 border-r border-subtle truncate max-w-[140px]"></span>
+          <div id="wb-ctx-colors" class="flex items-center gap-1.5"></div>
+          <button id="wb-ctx-delete" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 cursor-pointer" title="Удалить элемент">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Floating Tool Options (Colors / Pen Width) -->
+        <div id="wb-options-bar" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-glass border border-subtle shadow-xl text-xs">
+          <div id="wb-color-picker" class="flex items-center gap-1.5"></div>
+          <div id="wb-pen-size-wrap" class="hidden items-center gap-2 pl-2 border-l border-subtle">
+            <span class="text-muted">Толщина:</span>
+            <input id="wb-pen-size" type="range" min="2" max="14" value="4" class="w-20 accent-violet-500" />
+          </div>
+        </div>
+
+        <!-- Floating Bottom-Center Darkness Glass Toolbar -->
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 p-1.5 rounded-2xl bg-glass border border-subtle shadow-2xl max-w-[96%] overflow-x-auto">
+          <button data-wb-tool="select" title="Выбор / Перемещение" class="wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 bg-violet-500/20 text-violet-400 cursor-pointer shrink-0">
+            <i data-lucide="mouse-pointer-2" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Выбор</span>
+          </button>
+          <button data-wb-tool="pan" title="Рука (панорамирование)" class="wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0">
+            <i data-lucide="hand" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Рука</span>
+          </button>
+          <div class="w-px h-6 bg-white/10 mx-0.5 shrink-0"></div>
+          <button data-wb-tool="sticky" title="Стикер" class="wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0">
+            <i data-lucide="sticky-note" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Стикер</span>
+          </button>
+          <button data-wb-tool="text" title="Текст" class="wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0">
+            <i data-lucide="type" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Текст</span>
+          </button>
+          <button data-wb-tool="rect" title="Прямоугольник" class="wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0">
+            <i data-lucide="square" class="w-4 h-4"></i>
+          </button>
+          <button data-wb-tool="circle" title="Круг" class="wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0">
+            <i data-lucide="circle" class="w-4 h-4"></i>
+          </button>
+          <button data-wb-tool="draw" title="Маркер" class="wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0">
+            <i data-lucide="pen-tool" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Маркер</span>
+          </button>
+          <button id="wb-btn-image" title="Загрузить картинку (или Ctrl+V)" class="p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Картинка</span>
+          </button>
+          <input id="wb-image-input" type="file" accept="image/*" class="hidden" />
+          <div id="wb-admin-divider" class="hidden w-px h-6 bg-white/10 mx-0.5 shrink-0"></div>
+          <button id="wb-btn-clear" title="Очистить доску (админ)" class="hidden p-2.5 rounded-xl text-xs font-medium text-amber-400 hover:bg-amber-500/15 cursor-pointer shrink-0">
+            <i data-lucide="eraser" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Floating Bottom-Right Zoom Controls -->
+        <div class="hidden sm:flex absolute bottom-4 right-4 z-20 items-center gap-1 p-1 rounded-xl bg-glass border border-subtle shadow-lg text-xs">
+          <button id="wb-zoom-out" class="p-1.5 rounded-lg hover:bg-elevated text-secondary cursor-pointer" title="Уменьшить">
+            <i data-lucide="minus" class="w-4 h-4"></i>
+          </button>
+          <span id="wb-zoom-label" class="px-2 font-mono-code text-primary min-w-[46px] text-center">100%</span>
+          <button id="wb-zoom-in" class="p-1.5 rounded-lg hover:bg-elevated text-secondary cursor-pointer" title="Увеличить">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+          </button>
+          <button id="wb-zoom-reset" class="px-2 py-1.5 rounded-lg hover:bg-elevated text-muted hover:text-primary cursor-pointer" title="Сбросить вид">
+            Сброс
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: Q&A -->
+      <section id="tab-qa" class="tab-panel hidden flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto"></section>
+
+      <!-- TAB 4: MEMBERS -->
+      <section id="tab-members" class="tab-panel hidden flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto"></section>
+    </main>
+  </div>
+
+  <!-- DYNAMIC MODAL -->
+  <div id="modal-root" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="modal-box" class="card-surface w-full max-w-lg rounded-3xl p-6 sm:p-7 animate-modal my-auto relative"></div>
+  </div>
+
+  <!-- FULLSCREEN IMAGE LIGHTBOX -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[80] bg-black/92 backdrop-blur-md flex items-center justify-center p-4">
+    <button id="lightbox-close" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Просмотр изображения" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain" />
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SCRIPT (SUPABASE DB + REALTIME + STORAGE)
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. SUPABASE INITIALIZATION & CONSTANTS
+       --------------------------------------------------------- */
+    const SUPABASE_URL = 'https://jyymnuvdkqhbfklqljjl.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_D27qOJN2fWda_yn8cvci9A_EPewcbmH';
+    const STORAGE_BUCKET = 'portal-files';
+    const ACCESS_KEY_USER = '322';
+    const ACCESS_KEY_ADMIN = '322leha';
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const state = {
+      theme: localStorage.getItem('portal_theme') || 'dark',
+      currentUser: null, // { id, full_name, role, status }
+      activeTab: 'catalog',
+      selectedSubjectId: null,
+      announcementsOpen: true,
+      openTopicIds: new Set(),
+      openQuestionIds: new Set(),
+      sidebarSearch: '',
+      qaSearch: '',
+      qaSubjectFilter: 'all',
+      membersSearch: '',
+      membersRoleFilter: 'all',
+      isLoading: true,
+
+      // Synced tables
+      portal_users: [],
+      announcements: [],
+      subjects: [],
+      topics: [],
+      posts: [],
+      questions: [],
+      answers: [],
+      board_items: [],
+
+      // Whiteboard UI state
+      wb: {
+        tool: 'select',
+        stickyColor: '#fef08a',
+        drawColor: '#7c3aed',
+        penSize: 4,
+        selectedId: null,
+        scale: 1,
+        panX: -1900,
+        panY: -2000,
+        isPanning: false,
+        spacePressed: false,
+        drawingStroke: null
+      }
+    };
+
+    const STICKY_COLORS = [
+      { hex: '#fef08a', text: '#18181b' },
+      { hex: '#fed7aa', text: '#18181b' },
+      { hex: '#bbf7d0', text: '#18181b' },
+      { hex: '#bfdbfe', text: '#18181b' },
+      { hex: '#e9d5ff', text: '#18181b' },
+      { hex: '#1e1e26', text: '#f4f4f5' }
+    ];
+    const DRAW_COLORS = ['#7c3aed', '#6366f1', '#38bdf8', '#10b981', '#f59e0b', '#f43f5e', '#f4f4f5', '#09090b'];
+
+    /* ---------------------------------------------------------
+       2. UTILITY HELPERS
+       --------------------------------------------------------- */
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function linkifyText(str = '') {
+      const safe = escapeHtml(str);
+      return safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-violet-400 hover:underline break-all">$1</a>');
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatBytes(bytes = 0) {
+      if (bytes < 1024) return bytes + ' Б';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+    }
+
+    function getInitials(name = '') {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '??';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getRoleBadgeHtml(role) {
+      if (role === 'admin') return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/25">Админ</span>`;
+      if (role === 'teacher') return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/25">Преподаватель</span>`;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-violet-500/15 text-violet-400 border border-violet-500/25">Ученик</span>`;
+    }
+
+    function isAdmin() { return state.currentUser?.role === 'admin'; }
+    function canWrite() {
+      if (!state.currentUser) return false;
+      if (isAdmin()) return true;
+      return state.currentUser.status === 'active';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        info: 'border-violet-500/30 text-primary',
+        success: 'border-emerald-500/30 text-emerald-400',
+        error: 'border-rose-500/30 text-rose-400',
+        warning: 'border-amber-500/30 text-amber-400'
+      };
+      const icons = { info: 'info', success: 'check-circle-2', error: 'alert-circle', warning: 'alert-triangle' };
+      const el = document.createElement('div');
+      el.className = `toast-item flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-surface border shadow-xl text-xs font-medium max-w-sm ${styles[type] || styles.info}`;
+      el.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      lucide.createIcons({ root: el });
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function openModal(html, maxWidth = 'max-w-lg') {
+      const root = document.getElementById('modal-root');
+      const box = document.getElementById('modal-box');
+      box.className = `card-surface w-full ${maxWidth} rounded-3xl p-6 sm:p-7 animate-modal my-auto relative`;
+      box.innerHTML = html;
+      root.classList.remove('hidden');
+      lucide.createIcons({ root: box });
+    }
+
+    function closeModal() {
+      document.getElementById('modal-root').classList.add('hidden');
+      document.getElementById('modal-box').innerHTML = '';
+    }
+
+    function showConfirmModal(title, message, onConfirm, confirmText = 'Удалить') {
+      openModal(`
+        <h3 class="text-lg font-bold text-primary mb-2">${escapeHtml(title)}</h3>
+        <p class="text-sm text-secondary mb-6">${escapeHtml(message)}</p>
+        <div class="flex items-center justify-end gap-2.5">
+          <button id="confirm-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+          <button id="confirm-ok" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition">${escapeHtml(confirmText)}</button>
+        </div>
+      `, 'max-w-sm');
+      document.getElementById('confirm-cancel').onclick = closeModal;
+      document.getElementById('confirm-ok').onclick = async () => {
+        closeModal();
+        await onConfirm();
+      };
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    /* CRITICAL STORAGE RULE: ASCII-only path, keep original filename in metadata */
+    async function uploadFileToStorage(file) {
+      const rawExt = (file.name || '').split('.').pop().toLowerCase();
+      const safeExt = /^[a-z0-9]{1,8}$/.test(rawExt) ? rawExt : (file.type.startsWith('image/') ? 'png' : 'bin');
+      const storagePath = `uploads/${Date.now()}_${Math.random().toString(36).slice(2, 9)}.${safeExt}`;
+
+      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(storagePath, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type || 'application/octet-stream'
+      });
+      if (error) throw error;
+
+      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(storagePath);
+      return {
+        name: file.name || `Скриншот.${safeExt}`,
+        url: data.publicUrl,
+        type: file.type || 'application/octet-stream',
+        size: file.size || 0,
+        storagePath
+      };
+    }
+
+    async function deleteStoragePaths(paths = []) {
+      const clean = paths.filter(Boolean);
+      if (!clean.length) return;
+      try {
+        await sb.storage.from(STORAGE_BUCKET).remove(clean);
+      } catch (err) {
+        console.warn('Storage cleanup ignored:', err);
+      }
+    }
+
+    /* ---------------------------------------------------------
+       3. THEME MANAGEMENT
+       --------------------------------------------------------- */
+    function applyTheme(theme) {
+      state.theme = theme;
+      localStorage.setItem('portal_theme', theme);
+      const html = document.documentElement;
+      if (theme === 'light') {
+        html.classList.add('light');
+        document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.remove('hidden'));
+        const lbl = document.getElementById('theme-label');
+        if (lbl) lbl.textContent = 'Тёмная';
+      } else {
+        html.classList.remove('light');
+        document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.add('hidden'));
+        const lbl = document.getElementById('theme-label');
+        if (lbl) lbl.textContent = 'Светлая';
+      }
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    /* ---------------------------------------------------------
+       4. DATA LOADING & SUPABASE REALTIME SYNC
+       --------------------------------------------------------- */
+    const TABLES = ['portal_users', 'announcements', 'subjects', 'topics', 'posts', 'questions', 'answers', 'board_items'];
+
+    async function loadAllData() {
+      state.isLoading = true;
+      try {
+        const results = await Promise.all(
+          TABLES.map(t => sb.from(t).select('*').order('created_at', { ascending: true }))
+        );
+        TABLES.forEach((t, i) => {
+          if (results[i].error) throw results[i].error;
+          state[t] = results[i].data || [];
+        });
+      } catch (err) {
+        console.error('Load error:', err);
+        showToast('Ошибка загрузки данных из Supabase', 'error');
+      } finally {
+        state.isLoading = false;
+        syncCurrentUserStatus();
+        renderAllActiveViews();
+      }
+    }
+
+    let realtimeChannel = null;
+    function subscribeRealtime() {
+      if (realtimeChannel) sb.removeChannel(realtimeChannel);
+      realtimeChannel = sb.channel('portal-02imo8581-realtime');
+
+      TABLES.forEach(table => {
+        realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table }, (payload) => {
+          const list = state[table];
+          if (payload.eventType === 'INSERT') {
+            if (!list.some(item => item.id === payload.new.id)) list.push(payload.new);
+          } else if (payload.eventType === 'UPDATE') {
+            const idx = list.findIndex(item => item.id === payload.new.id);
+            if (idx !== -1) list[idx] = payload.new;
+            else list.push(payload.new);
+          } else if (payload.eventType === 'DELETE') {
+            state[table] = list.filter(item => item.id !== payload.old.id);
+          }
+
+          if (table === 'portal_users') syncCurrentUserStatus();
+          renderAfterTableChange(table);
+        });
+      });
+
+      realtimeChannel.subscribe((status) => {
+        document.querySelectorAll('.online-pill').forEach(el => {
+          el.style.opacity = status === 'SUBSCRIBED' ? '1' : '0.5';
+        });
+      });
+    }
+
+    function renderAfterTableChange(table) {
+      document.getElementById('nav-qa-count').textContent = state.questions.length;
+      document.getElementById('nav-members-count').textContent = state.portal_users.length;
+      if (table === 'subjects') renderSidebarSubjects();
+      if (['announcements', 'subjects', 'topics', 'posts'].includes(table) && state.activeTab === 'catalog') renderCatalog();
+      if (['questions', 'answers', 'subjects', 'topics'].includes(table) && state.activeTab === 'qa') renderQA();
+      if (table === 'portal_users' && state.activeTab === 'members') renderMembers();
+      if (table === 'board_items' && state.activeTab === 'whiteboard') renderWhiteboardItems();
+    }
+
+    function renderAllActiveViews() {
+      document.getElementById('nav-qa-count').textContent = state.questions.length;
+      document.getElementById('nav-members-count').textContent = state.portal_users.length;
+      renderSidebarSubjects();
+      if (state.activeTab === 'catalog') renderCatalog();
+      if (state.activeTab === 'whiteboard') renderWhiteboardItems();
+      if (state.activeTab === 'qa') renderQA();
+      if (state.activeTab === 'members') renderMembers();
+    }
+
+    function syncCurrentUserStatus() {
+      if (!state.currentUser) return;
+      const fresh = state.portal_users.find(u => u.id === state.currentUser.id);
+      if (fresh) {
+        state.currentUser.status = fresh.status;
+        localStorage.setItem('portal_session', JSON.stringify(state.currentUser));
+      }
+      const bannedEl = document.getElementById('banned-overlay');
+      const readonlyEl = document.getElementById('readonly-banner');
+
+      if (!isAdmin() && state.currentUser.status === 'banned') {
+        bannedEl.classList.remove('hidden');
+      } else {
+        bannedEl.classList.add('hidden');
+      }
+
+      if (!isAdmin() && state.currentUser.status === 'readonly') {
+        readonlyEl.classList.remove('hidden');
+      } else {
+        readonlyEl.classList.add('hidden');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       5. AUTHENTICATION & ONBOARDING FLOW
+       --------------------------------------------------------- */
+    let authMode = 'standard';
+    let selectedRole = 'student';
+
+    document.getElementById('btn-start').onclick = () => {
+      document.getElementById('welcome-step').classList.add('hidden');
+      document.getElementById('login-step').classList.remove('hidden');
+      document.getElementById('input-fullname').focus();
+    };
+
+    document.getElementById('btn-back-welcome').onclick = () => {
+      document.getElementById('login-step').classList.add('hidden');
+      document.getElementById('welcome-step').classList.remove('hidden');
+    };
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedRole = btn.dataset.role;
+        document.querySelectorAll('.role-btn').forEach(b => {
+          const active = b.dataset.role === selectedRole;
+          b.className = active
+            ? 'role-btn py-2.5 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 bg-violet-500/20 text-violet-400 border border-violet-500/30 cursor-pointer'
+            : 'role-btn py-2.5 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 text-secondary hover:text-primary border border-transparent cursor-pointer';
+        });
+      };
+    });
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isAdm = mode === 'admin';
+      document.getElementById('login-header-standard').classList.toggle('hidden', isAdm);
+      document.getElementById('login-header-admin').classList.toggle('hidden', !isAdm);
+      document.getElementById('role-switcher-wrap').classList.toggle('hidden', isAdm);
+      document.getElementById('admin-switch-wrap').classList.toggle('hidden', isAdm);
+      document.getElementById('label-key').textContent = isAdm ? 'Ключ доступа админа' : 'Ключ доступа';
+      document.getElementById('input-key').value = '';
+      document.getElementById('login-error').classList.add('hidden');
+      lucide.createIcons();
+    }
+
+    document.getElementById('btn-switch-admin').onclick = () => setAuthMode('admin');
+    document.getElementById('btn-back-standard').onclick = () => setAuthMode('standard');
+
+    function showLoginError(msg) {
+      const box = document.getElementById('login-error');
+      document.getElementById('login-error-text').textContent = msg;
+      box.classList.remove('hidden', 'animate-shake');
+      void box.offsetWidth;
+      box.classList.add('animate-shake');
+    }
+
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('input-fullname').value.trim();
+      const key = document.getElementById('input-key').value.trim();
+      const submitBtn = document.getElementById('btn-login-submit');
+
+      if (fullName.length < 2) return showLoginError('Введите корректное ФИО.');
+      const expectedKey = authMode === 'admin' ? ACCESS_KEY_ADMIN : ACCESS_KEY_USER;
+      if (key !== expectedKey) {
+        return showLoginError(authMode === 'admin' ? 'Неверный ключ администратора.' : 'Неверный ключ доступа к сайту.');
+      }
+
+      const role = authMode === 'admin' ? 'admin' : selectedRole;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Вход...</span>`;
+      lucide.createIcons({ root: submitBtn });
+
+      try {
+        // Check existing user by full_name & role
+        const { data: existingList, error: fetchErr } = await sb
+          .from('portal_users')
+          .select('*')
+          .eq('full_name', fullName)
+          .eq('role', role)
+          .limit(1);
+
+        if (fetchErr) throw fetchErr;
+
+        let userRecord = existingList && existingList[0];
+
+        if (userRecord) {
+          if (userRecord.status === 'banned' && userRecord.role !== 'admin') {
+            showLoginError('Доступ для этого аккаунта ограничен администратором.');
+            return;
+          }
+        } else {
+          const { data: inserted, error: insErr } = await sb
+            .from('portal_users')
+            .insert({ full_name: fullName, role, status: 'active' })
+            .select()
+            .single();
+          if (insErr) throw insErr;
+          userRecord = inserted;
+        }
+
+        state.currentUser = {
+          id: userRecord.id,
+          full_name: userRecord.full_name,
+          role: userRecord.role,
+          status: userRecord.status
+        };
+        localStorage.setItem('portal_session', JSON.stringify(state.currentUser));
+        await enterApp();
+        showToast(`Добро пожаловать, ${userRecord.full_name}!`, 'success');
+      } catch (err) {
+        console.error('Login error:', err);
+        showLoginError('Ошибка подключения к базе данных. Попробуйте ещё раз.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Войти на портал</span>`;
+      }
+    };
+
+    async function enterApp() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('user-avatar').textContent = getInitials(state.currentUser.full_name);
+      document.getElementById('user-fullname').textContent = state.currentUser.full_name;
+      document.getElementById('user-role-badge').innerHTML = getRoleBadgeHtml(state.currentUser.role);
+
+      document.getElementById('wb-btn-clear').classList.toggle('hidden', !isAdmin());
+      document.getElementById('wb-admin-divider').classList.toggle('hidden', !isAdmin());
+
+      await loadAllData();
+      subscribeRealtime();
+      switchTab('catalog');
+    }
+
+    function logout() {
+      localStorage.removeItem('portal_session');
+      state.currentUser = null;
+      if (realtimeChannel) sb.removeChannel(realtimeChannel);
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('banned-overlay').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('welcome-step').classList.add('hidden');
+      document.getElementById('login-step').classList.remove('hidden');
+      document.getElementById('input-key').value = '';
+      setAuthMode('standard');
+    }
+
+    document.getElementById('btn-logout').onclick = logout;
+    document.getElementById('btn-banned-logout').onclick = logout;
+
+    /* ---------------------------------------------------------
+       6. NAVIGATION & SIDEBAR
+       --------------------------------------------------------- */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      closeMobileSidebar();
+      if (tabName === 'catalog') renderCatalog();
+      if (tabName === 'whiteboard') { updateWbTransform(); renderWhiteboardItems(); }
+      if (tabName === 'qa') renderQA();
+      if (tabName === 'members') renderMembers();
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.onclick = () => {
+        if (btn.dataset.tab === 'catalog') state.selectedSubjectId = null;
+        switchTab(btn.dataset.tab);
+      };
+    });
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('btn-mobile-menu').onclick = openMobileSidebar;
+    document.getElementById('btn-close-sidebar').onclick = closeMobileSidebar;
+    document.getElementById('sidebar-backdrop').onclick = closeMobileSidebar;
+    document.getElementById('btn-theme-toggle').onclick = toggleTheme;
+    document.getElementById('btn-theme-mobile').onclick = toggleTheme;
+
+    document.getElementById('sidebar-subject-search').oninput = (e) => {
+      state.sidebarSearch = e.target.value.toLowerCase();
+      renderSidebarSubjects();
+    };
+    document.getElementById('btn-sidebar-add-subject').onclick = () => {
+      if (!canWrite()) return showToast('У вас режим только чтения', 'warning');
+      openCreateSubjectModal();
+    };
+
+    function renderSidebarSubjects() {
+      const list = document.getElementById('sidebar-subjects-list');
+      const sorted = [...state.subjects].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      document.getElementById('sidebar-subjects-count').textContent = sorted.length;
+
+      const filtered = sorted.filter(s => s.title.toLowerCase().includes(state.sidebarSearch));
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-xs text-muted text-center py-4">Предметы не найдены</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(sub => {
+        const active = state.activeTab === 'catalog' && state.selectedSubjectId === sub.id;
+        return `
+          <button data-sub-id="${sub.id}" class="sidebar-sub-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs transition cursor-pointer ${active ? 'bg-violet-500/15 text-violet-400 font-semibold border border-violet-500/25' : 'text-secondary hover:bg-elevated hover:text-primary border border-transparent'}">
+            <i data-lucide="book-marked" class="w-3.5 h-3.5 shrink-0 ${active ? 'text-violet-400' : 'text-muted'}"></i>
+            <span class="truncate flex-1">${escapeHtml(sub.title)}</span>
+            ${sub.is_locked ? `<i data-lucide="lock" class="w-3.5 h-3.5 text-amber-400 shrink-0" title="Доступ закрыт"></i>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.sidebar-sub-btn').forEach(btn => {
+        btn.onclick = () => {
+          state.selectedSubjectId = btn.dataset.subId;
+          switchTab('catalog');
+          renderSidebarSubjects();
+        };
+      });
+      lucide.createIcons({ root: list });
+    }
+
+    /* ---------------------------------------------------------
+       7. TAB 1: КАТАЛОГ ПРЕДМЕТОВ
+       --------------------------------------------------------- */
+    function renderCatalog() {
+      const container = document.getElementById('tab-catalog');
+      if (state.selectedSubjectId) {
+        const subject = state.subjects.find(s => s.id === state.selectedSubjectId);
+        if (subject) {
+          renderSubjectDetail(container, subject);
+          return;
+        }
+        state.selectedSubjectId = null;
+      }
+      renderCatalogHome(container);
+    }
+
+    function renderCatalogHome(container) {
+      const announcements = [...state.announcements].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      const subjects = [...state.subjects].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-primary">Каталог предметов</h1>
+              <p class="text-sm text-secondary mt-1">Учебные курсы, конспекты, файлы и объявления группы 02ИМо8581</p>
+            </div>
+            ${canWrite() ? `
+              <button id="btn-create-subject" class="btn-accent px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Создать предмет
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Announcements Block -->
+          <div class="card-surface rounded-2xl overflow-hidden">
+            <div id="ann-toggle-header" class="px-5 py-4 flex items-center justify-between bg-elevated/40 cursor-pointer select-none">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center justify-center">
+                  <i data-lucide="megaphone" class="w-4 h-4"></i>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <h2 class="text-sm font-bold text-primary">Объявления</h2>
+                  <span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full bg-surface border border-subtle text-muted">${announcements.length}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                ${canWrite() ? `
+                  <button id="btn-add-announcement" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    Добавить объявление
+                  </button>
+                ` : ''}
+                <i data-lucide="chevron-down" class="w-4 h-4 text-muted chevron-rotate ${state.announcementsOpen ? 'open' : ''}"></i>
+              </div>
+            </div>
+            <div class="accordion-content ${state.announcementsOpen ? 'open' : ''}">
+              <div class="accordion-inner border-t border-subtle divide-y divide-white/5">
+                ${announcements.length === 0 ? `
+                  <div class="p-6 text-center text-xs text-muted">Объявлений пока нет.</div>
+                ` : announcements.map(a => `
+                  <div class="p-4 sm:px-5 flex items-start justify-between gap-4 hover:bg-elevated/25 transition">
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="text-sm font-semibold text-primary">${escapeHtml(a.title)}</span>
+                        ${getRoleBadgeHtml(a.author_role)}
+                      </div>
+                      <p class="text-xs text-secondary leading-relaxed whitespace-pre-line">${linkifyText(a.content)}</p>
+                      <div class="text-[11px] text-muted mt-2">${escapeHtml(a.author_name)} • ${formatDate(a.created_at)}</div>
+                    </div>
+                    ${isAdmin() ? `
+                      <button data-del-ann="${a.id}" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0 cursor-pointer" title="Удалить">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Subjects Grid -->
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted mb-3">Все предметы (${subjects.length})</h3>
+            ${subjects.length === 0 ? `
+              <div class="card-surface rounded-2xl p-10 text-center">
+                <i data-lucide="folder-open" class="w-10 h-10 text-muted mx-auto mb-3"></i>
+                <p class="text-sm font-medium text-primary">Каталог пока пуст</p>
+                <p class="text-xs text-secondary mt-1">Создайте первый предмет, чтобы начать добавлять темы и материалы.</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${subjects.map(sub => {
+                  const subTopics = state.topics.filter(t => t.subject_id === sub.id);
+                  const topicIds = new Set(subTopics.map(t => t.id));
+                  const postCount = state.posts.filter(p => topicIds.has(p.topic_id)).length;
+                  return `
+                    <div data-open-subject="${sub.id}" class="card-surface card-hover rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-4">
+                      <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                          <div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center shrink-0">
+                            <i data-lucide="book-marked" class="w-5 h-5"></i>
+                          </div>
+                          ${sub.is_locked ? `
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-400 border border-amber-500/25">
+                              <i data-lucide="lock" class="w-3 h-3"></i>
+                              Закрыт
+                            </span>
+                          ` : ''}
+                        </div>
+                        <h4 class="text-base font-bold text-primary leading-snug mb-1.5">${escapeHtml(sub.title)}</h4>
+                        <p class="text-xs text-secondary line-clamp-2">${escapeHtml(sub.description || 'Учебные материалы и темы по предмету')}</p>
+                      </div>
+                      <div class="pt-3 border-t border-subtle flex items-center justify-between text-[11px] text-muted">
+                        <span>Тем: <strong class="text-primary">${subTopics.length}</strong> • Записей: <strong class="text-primary">${postCount}</strong></span>
+                        <span class="inline-flex items-center gap-1 text-violet-400 font-medium">Открыть <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('ann-toggle-header').onclick = () => {
+        state.announcementsOpen = !state.announcementsOpen;
+        renderCatalog();
+      };
+      const btnCreate = document.getElementById('btn-create-subject');
+      if (btnCreate) btnCreate.onclick = openCreateSubjectModal;
+      const btnAnn = document.getElementById('btn-add-announcement');
+      if (btnAnn) btnAnn.onclick = openCreateAnnouncementModal;
+
+      container.querySelectorAll('[data-open-subject]').forEach(card => {
+        card.onclick = () => {
+          state.selectedSubjectId = card.dataset.openSubject;
+          renderSidebarSubjects();
+          renderCatalog();
+        };
+      });
+
+      container.querySelectorAll('[data-del-ann]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          showConfirmModal('Удалить объявление?', 'Это действие нельзя отменить.', async () => {
+            const { error } = await sb.from('announcements').delete().eq('id', btn.dataset.delAnn);
+            if (error) showToast('Ошибка удаления', 'error');
+            else showToast('Объявление удалено', 'info');
+          });
+        };
+      });
+      lucide.createIcons({ root: container });
+    }
+
+    function renderSubjectDetail(container, subject) {
+      const topics = state.topics
+        .filter(t => t.subject_id === subject.id)
+        .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+      const isLockedForMe = subject.is_locked && !isAdmin();
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-up">
+          <button id="btn-back-catalog" class="inline-flex items-center gap-1.5 text-xs font-medium text-secondary hover:text-primary transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Назад к каталогу предметов
+          </button>
+
+          <!-- Subject Header -->
+          <div class="card-surface rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center shrink-0">
+                  <i data-lucide="book-marked" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h1 class="text-xl sm:text-2xl font-bold text-primary">${escapeHtml(subject.title)}</h1>
+                    ${subject.is_locked ? `
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-400 border border-amber-500/25">
+                        <i data-lucide="lock" class="w-3 h-3"></i>
+                        Закрыто для участников
+                      </span>
+                    ` : ''}
+                  </div>
+                  ${subject.description ? `<p class="text-sm text-secondary mt-1.5">${escapeHtml(subject.description)}</p>` : ''}
+                  <div class="text-[11px] text-muted mt-2">Автор: ${escapeHtml(subject.author_name)} • ${formatDate(subject.created_at)}</div>
+                </div>
+              </div>
+
+              ${isAdmin() ? `
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button id="btn-toggle-subject-lock" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${subject.is_locked ? 'text-emerald-400' : 'text-amber-400'}">
+                    <i data-lucide="${subject.is_locked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                    ${subject.is_locked ? 'Открыть доступ' : 'Закрыть доступ'}
+                  </button>
+                  <button id="btn-delete-subject" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    Удалить предмет
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          ${isLockedForMe ? `
+            <div class="card-surface rounded-2xl p-10 text-center">
+              <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/25 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="lock" class="w-7 h-7"></i>
+              </div>
+              <h3 class="text-lg font-bold text-primary mb-1.5">Доступ закрыт администратором</h3>
+              <p class="text-sm text-secondary max-w-md mx-auto">Просмотр и добавление материалов в этом предмете временно ограничены.</p>
+            </div>
+          ` : `
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Темы курса (${topics.length})</h2>
+              ${canWrite() ? `
+                <button id="btn-add-topic" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                  Новая тема
+                </button>
+              ` : ''}
+            </div>
+
+            ${topics.length === 0 ? `
+              <div class="card-surface rounded-2xl p-10 text-center">
+                <i data-lucide="layers" class="w-9 h-9 text-muted mx-auto mb-3"></i>
+                <p class="text-sm font-medium text-primary">В этом предмете пока нет тем</p>
+                <p class="text-xs text-secondary mt-1">Нажмите «Новая тема», чтобы создать первый раздел.</p>
+              </div>
+            ` : `
+              <div class="space-y-4">
+                ${topics.map(topic => {
+                  const isOpen = state.openTopicIds.has(topic.id);
+                  const topicLockedForMe = topic.is_locked && !isAdmin();
+                  const topicPosts = state.posts
+                    .filter(p => p.topic_id === topic.id)
+                    .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+                  return `
+                    <div id="topic-block-${topic.id}" class="card-surface rounded-2xl overflow-hidden">
+                      <div data-toggle-topic="${topic.id}" class="px-5 py-4 bg-elevated/60 hover:bg-elevated transition flex items-center justify-between gap-3 cursor-pointer select-none">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <i data-lucide="chevron-down" class="w-4 h-4 text-secondary shrink-0 chevron-rotate ${isOpen ? 'open' : ''}"></i>
+                          <h3 class="text-sm sm:text-base font-semibold text-primary truncate">${escapeHtml(topic.title)}</h3>
+                          <span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full bg-surface border border-subtle text-muted shrink-0">${topicPosts.length}</span>
+                          ${topic.is_locked ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25 shrink-0">Закрыта</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                          ${canWrite() && !topicLockedForMe ? `
+                            <button data-add-post="${topic.id}" class="btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-violet-400 inline-flex items-center gap-1 cursor-pointer">
+                              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                              <span class="hidden sm:inline">Запись</span>
+                            </button>
+                          ` : ''}
+                          ${isAdmin() ? `
+                            <button data-lock-topic="${topic.id}" title="${topic.is_locked ? 'Открыть тему' : 'Закрыть тему'}" class="p-1.5 rounded-lg text-muted hover:text-amber-400 hover:bg-amber-500/10 cursor-pointer">
+                              <i data-lucide="${topic.is_locked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button data-del-topic="${topic.id}" title="Удалить тему" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
+                              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                          ` : ''}
+                        </div>
+                      </div>
+
+                      <div class="accordion-content ${isOpen ? 'open' : ''}">
+                        <div class="accordion-inner border-t border-subtle">
+                          ${topicLockedForMe ? `
+                            <div class="p-6 text-center text-xs text-muted flex items-center justify-center gap-2">
+                              <i data-lucide="lock" class="w-4 h-4 text-amber-400"></i>
+                              <span>Доступ к этой теме закрыт администратором.</span>
+                            </div>
+                          ` : `
+                            <div class="divide-y divide-white/5">
+                              ${topicPosts.length === 0 ? `
+                                <div class="p-6 text-center text-xs text-muted">В этой теме пока нет записей.</div>
+                              ` : topicPosts.map(post => renderPostRow(post)).join('')}
+                            </div>
+                            ${canWrite() ? `
+                              <div class="p-3.5 bg-elevated/30 border-t border-subtle flex justify-end">
+                                <button data-add-post="${topic.id}" class="btn-ghost px-3.5 py-2 rounded-xl text-xs font-medium text-violet-400 hover:bg-violet-500/10 inline-flex items-center gap-1.5 cursor-pointer">
+                                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                  Добавить запись
+                                </button>
+                              </div>
+                            ` : ''}
+                          `}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          `}
+        </div>
+      `;
+
+      document.getElementById('btn-back-catalog').onclick = () => {
+        state.selectedSubjectId = null;
+        renderSidebarSubjects();
+        renderCatalog();
+      };
+
+      const btnLock = document.getElementById('btn-toggle-subject-lock');
+      if (btnLock) {
+        btnLock.onclick = async () => {
+          const { error } = await sb.from('subjects').update({ is_locked: !subject.is_locked }).eq('id', subject.id);
+          if (error) showToast('Ошибка обновления', 'error');
+          else showToast(subject.is_locked ? 'Доступ к предмету открыт' : 'Доступ к предмету закрыт', 'info');
+        };
+      }
+
+      const btnDelSub = document.getElementById('btn-delete-subject');
+      if (btnDelSub) {
+        btnDelSub.onclick = () => {
+          showConfirmModal('Удалить предмет?', `Предмет «${subject.title}» и все его темы будут удалены.`, async () => {
+            const { error } = await sb.from('subjects').delete().eq('id', subject.id);
+            if (error) showToast('Ошибка удаления', 'error');
+            else {
+              state.selectedSubjectId = null;
+              showToast('Предмет удалён', 'info');
+            }
+          });
+        };
+      }
+
+      const btnAddTopic = document.getElementById('btn-add-topic');
+      if (btnAddTopic) btnAddTopic.onclick = () => openCreateTopicModal(subject.id);
+
+      container.querySelectorAll('[data-toggle-topic]').forEach(el => {
+        el.onclick = () => {
+          const id = el.dataset.toggleTopic;
+          if (state.openTopicIds.has(id)) state.openTopicIds.delete(id);
+          else state.openTopicIds.add(id);
+          renderCatalog();
+        };
+      });
+
+      container.querySelectorAll('[data-add-post]').forEach(btn => {
+        btn.onclick = () => openCreatePostModal(btn.dataset.addPost);
+      });
+
+      container.querySelectorAll('[data-lock-topic]').forEach(btn => {
+        btn.onclick = async () => {
+          const t = state.topics.find(x => x.id === btn.dataset.lockTopic);
+          if (!t) return;
+          await sb.from('topics').update({ is_locked: !t.is_locked }).eq('id', t.id);
+          showToast(t.is_locked ? 'Тема открыта' : 'Тема закрыта', 'info');
+        };
+      });
+
+      container.querySelectorAll('[data-del-topic]').forEach(btn => {
+        btn.onclick = () => {
+          showConfirmModal('Удалить тему?', 'Тема и все записи внутри будут удалены.', async () => {
+            await sb.from('topics').delete().eq('id', btn.dataset.delTopic);
+            showToast('Тема удалена', 'info');
+          });
+        };
+      });
+
+      container.querySelectorAll('[data-open-post]').forEach(row => {
+        row.onclick = () => {
+          const post = state.posts.find(p => p.id === row.dataset.openPost);
+          if (post) openPostDetailModal(post);
+        };
+      });
+
+      container.querySelectorAll('[data-lock-post]').forEach(btn => {
+        btn.onclick = async (e) => {
+          e.stopPropagation();
+          const p = state.posts.find(x => x.id === btn.dataset.lockPost);
+          if (!p) return;
+          await sb.from('posts').update({ is_locked: !p.is_locked }).eq('id', p.id);
+          showToast(p.is_locked ? 'Запись открыта' : 'Запись скрыта от участников', 'info');
+        };
+      });
+
+      container.querySelectorAll('[data-del-post]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const p = state.posts.find(x => x.id === btn.dataset.delPost);
+          if (!p) return;
+          showConfirmModal('Удалить запись?', `Запись «${p.title}» будет удалена.`, async () => {
+            const paths = (p.attachments || []).map(a => a.storagePath);
+            await deleteStoragePaths(paths);
+            await sb.from('posts').delete().eq('id', p.id);
+            showToast('Запись удалена', 'info');
+          });
+        };
+      });
+
+      lucide.createIcons({ root: container });
+    }
+
+    function renderPostRow(post) {
+      if (post.is_locked && !isAdmin()) {
+        return `
+          <div class="p-4 sm:px-5 flex items-center gap-3 text-xs text-muted bg-elevated/20">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </div>
+            <span>Доступ к этой записи закрыт администратором.</span>
+          </div>
+        `;
+      }
+
+      const atts = Array.isArray(post.attachments) ? post.attachments : [];
+      const hasImages = atts.some(a => (a.type || '').startsWith('image/'));
+      const hasFiles = atts.some(a => !(a.type || '').startsWith('image/'));
+
+      let icon = 'book-open';
+      let iconStyle = 'bg-amber-500/15 text-amber-400 border-amber-500/25';
+      if (hasFiles) {
+        icon = 'file-text';
+        iconStyle = 'bg-rose-500/15 text-rose-400 border-rose-500/25';
+      } else if (hasImages) {
+        icon = 'image';
+        iconStyle = 'bg-sky-500/15 text-sky-400 border-sky-500/25';
+      }
+
+      const canDel = isAdmin() || (canWrite() && post.author_name === state.currentUser?.full_name);
+
+      return `
+        <div data-open-post="${post.id}" class="p-4 sm:px-5 hover:bg-elevated/35 transition flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-3.5 min-w-0 flex-1">
+            <div class="w-10 h-10 rounded-xl border ${iconStyle} flex items-center justify-center shrink-0">
+              <i data-lucide="${icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="text-sm sm:text-base font-semibold text-primary truncate">${escapeHtml(post.title)}</h4>
+                ${post.is_locked ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/25">Закрыто</span>` : ''}
+                ${atts.length ? `<span class="inline-flex items-center gap-1 text-[10px] font-mono-code px-2 py-0.5 rounded-full bg-elevated border border-subtle text-secondary"><i data-lucide="paperclip" class="w-3 h-3"></i>${atts.length}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-muted">
+                <span>${escapeHtml(post.author_name)}</span>
+                ${getRoleBadgeHtml(post.author_role)}
+                <span>•</span>
+                <span>${formatDate(post.created_at)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            ${isAdmin() ? `
+              <button data-lock-post="${post.id}" title="${post.is_locked ? 'Открыть' : 'Закрыть'}" class="p-1.5 rounded-lg text-muted hover:text-amber-400 hover:bg-amber-500/10 cursor-pointer">
+                <i data-lucide="${post.is_locked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+            ${canDel ? `
+              <button data-del-post="${post.id}" title="Удалить" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function openPostDetailModal(post) {
+      const atts = Array.isArray(post.attachments) ? post.attachments : [];
+      const images = atts.filter(a => (a.type || '').startsWith('image/'));
+      const files = atts.filter(a => !(a.type || '').startsWith('image/'));
+      const canDel = isAdmin() || (canWrite() && post.author_name === state.currentUser?.full_name);
+
+      openModal(`
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="min-w-0">
+            <h3 class="text-lg sm:text-xl font-bold text-primary leading-snug">${escapeHtml(post.title)}</h3>
+            <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-muted">
+              <span>${escapeHtml(post.author_name)}</span>
+              ${getRoleBadgeHtml(post.author_role)}
+              <span>•</span>
+              <span>${formatDate(post.created_at)}</span>
+            </div>
+          </div>
+          <button id="m-close" class="p-1.5 rounded-lg text-muted hover:text-primary cursor-pointer shrink-0">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="max-h-[65vh] overflow-y-auto pr-1 space-y-5">
+          ${post.content ? `
+            <div class="text-sm text-secondary leading-relaxed whitespace-pre-line">${linkifyText(post.content)}</div>
+          ` : ''}
+
+          ${images.length ? `
+            <div>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">Изображения и скриншоты (${images.length})</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                ${images.map(img => `
+                  <img src="${img.url}" data-lb="${img.url}" alt="${escapeHtml(img.name)}" class="w-full h-32 object-cover rounded-xl border border-subtle cursor-zoom-in hover:opacity-90 transition" />
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${files.length ? `
+            <div>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">Прикреплённые файлы (${files.length})</h4>
+              <div class="space-y-2">
+                ${files.map(f => `
+                  <a href="${f.url}" target="_blank" download="${escapeHtml(f.name)}" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-elevated border border-subtle hover:border-violet-500/40 transition">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <i data-lucide="file-down" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                      <span class="text-xs font-medium text-primary truncate">${escapeHtml(f.name)}</span>
+                    </div>
+                    <span class="text-[11px] font-mono-code text-muted shrink-0">${formatBytes(f.size)}</span>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-subtle flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            ${isAdmin() ? `
+              <button id="pd-lock" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium text-amber-400 cursor-pointer">
+                ${post.is_locked ? 'Открыть доступ' : 'Закрыть доступ'}
+              </button>
+            ` : ''}
+            ${canDel ? `
+              <button id="pd-del" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 cursor-pointer">
+                Удалить
+              </button>
+            ` : ''}
+          </div>
+          <button id="pd-ok" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Закрыть</button>
+        </div>
+      `, 'max-w-2xl');
+
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('pd-ok').onclick = closeModal;
+      document.querySelectorAll('[data-lb]').forEach(img => {
+        img.onclick = () => openLightbox(img.dataset.lb);
+      });
+
+      const lockBtn = document.getElementById('pd-lock');
+      if (lockBtn) {
+        lockBtn.onclick = async () => {
+          await sb.from('posts').update({ is_locked: !post.is_locked }).eq('id', post.id);
+          closeModal();
+          showToast(post.is_locked ? 'Доступ открыт' : 'Доступ закрыт', 'info');
+        };
+      }
+      const delBtn = document.getElementById('pd-del');
+      if (delBtn) {
+        delBtn.onclick = () => {
+          showConfirmModal('Удалить запись?', `Запись «${post.title}» будет удалена.`, async () => {
+            await deleteStoragePaths(atts.map(a => a.storagePath));
+            await sb.from('posts').delete().eq('id', post.id);
+            showToast('Запись удалена', 'info');
+          });
+        };
+      }
+    }
+
+    /* Catalog Creation Modals */
+    function openCreateSubjectModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Новый предмет</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-subject" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Название предмета</label>
+            <input id="sub-title" type="text" required placeholder="Например: Алгоритмизация и программирование" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Описание (необязательно)</label>
+            <textarea id="sub-desc" rows="2" placeholder="Лекции, лабораторные, материалы к зачёту..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm resize-none"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Создать</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-subject').onsubmit = async (e) => {
+        e.preventDefault();
+        const { data, error } = await sb.from('subjects').insert({
+          title: document.getElementById('sub-title').value.trim(),
+          description: document.getElementById('sub-desc').value.trim(),
+          author_name: state.currentUser.full_name,
+          is_locked: false
+        }).select().single();
+        if (error) return showToast('Ошибка создания предмета', 'error');
+        closeModal();
+        showToast('Предмет создан!', 'success');
+        if (data) {
+          state.selectedSubjectId = data.id;
+          renderCatalog();
+        }
+      };
+    }
+
+    function openCreateAnnouncementModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Новое объявление</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-ann" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Заголовок</label>
+            <input id="ann-title" type="text" required placeholder="Например: Изменение расписания" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Текст</label>
+            <textarea id="ann-content" rows="3" required placeholder="Подробности..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Опубликовать</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-ann').onsubmit = async (e) => {
+        e.preventDefault();
+        const { error } = await sb.from('announcements').insert({
+          title: document.getElementById('ann-title').value.trim(),
+          content: document.getElementById('ann-content').value.trim(),
+          author_name: state.currentUser.full_name,
+          author_role: state.currentUser.role
+        });
+        if (error) return showToast('Ошибка публикации', 'error');
+        closeModal();
+        showToast('Объявление добавлено', 'success');
+      };
+    }
+
+    function openCreateTopicModal(subjectId) {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Новая тема</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-topic" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Название темы</label>
+            <input id="topic-title" type="text" required placeholder="Например: Лекция 1. Введение" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Добавить</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-topic').onsubmit = async (e) => {
+        e.preventDefault();
+        const { data, error } = await sb.from('topics').insert({
+          subject_id: subjectId,
+          title: document.getElementById('topic-title').value.trim(),
+          author_name: state.currentUser.full_name,
+          is_locked: false
+        }).select().single();
+        if (error) return showToast('Ошибка создания темы', 'error');
+        if (data) state.openTopicIds.add(data.id);
+        closeModal();
+        showToast('Тема добавлена', 'success');
+      };
+    }
+
+    function openCreatePostModal(topicId) {
+      const pendingFiles = []; // Array of File objects
+
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Добавить запись</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-post" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Заголовок</label>
+            <input id="post-title" type="text" required placeholder="Например: Конспект лекции / Презентация PDF" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Текст / Заметка</label>
+            <textarea id="post-content" rows="4" placeholder="Введите текст или нажмите Ctrl+V, чтобы вставить скриншот..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+
+          <div id="post-dropzone" class="border border-dashed border-strong rounded-2xl p-4 text-center bg-elevated/30 hover:border-violet-500/50 transition cursor-pointer">
+            <i data-lucide="upload-cloud" class="w-6 h-6 text-violet-400 mx-auto mb-1.5"></i>
+            <p class="text-xs font-medium text-primary">Перетащите файлы сюда, нажмите для выбора или вставьте скрин (Ctrl+V)</p>
+            <p class="text-[11px] text-muted mt-0.5">PDF, DOCX, PPTX, ZIP, PNG, JPG</p>
+            <input id="post-file-input" type="file" multiple class="hidden" />
+          </div>
+
+          <div id="post-files-preview" class="space-y-2 max-h-36 overflow-y-auto"></div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" id="post-submit-btn" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center gap-2">
+              <span>Сохранить</span>
+            </button>
+          </div>
+        </form>
+      `, 'max-w-xl');
+
+      const renderPending = () => {
+        const wrap = document.getElementById('post-files-preview');
+        if (!wrap) return;
+        wrap.innerHTML = pendingFiles.map((f, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-elevated border border-subtle text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="${f.type.startsWith('image/') ? 'image' : 'file'}" class="w-4 h-4 text-violet-400 shrink-0"></i>
+              <span class="truncate text-primary">${escapeHtml(f.name)}</span>
+              <span class="text-muted text-[10px] shrink-0">(${formatBytes(f.size)})</span>
+            </div>
+            <button type="button" data-rm-f="${idx}" class="text-muted hover:text-rose-400 cursor-pointer">×</button>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('[data-rm-f]').forEach(b => {
+          b.onclick = () => { pendingFiles.splice(Number(b.dataset.rmF), 1); renderPending(); };
+        });
+        lucide.createIcons({ root: wrap });
+      };
+
+      const addFiles = (fileList) => {
+        Array.from(fileList || []).forEach(f => pendingFiles.push(f));
+        renderPending();
+      };
+
+      const handlePaste = (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const blob = item.getAsFile();
+            if (blob) {
+              const named = new File([blob], `Скриншот_${new Date().toLocaleTimeString('ru-RU').replace(/:/g, '-')}.png`, { type: blob.type });
+              pendingFiles.push(named);
+              renderPending();
+              showToast('Скриншот добавлен из буфера!', 'success');
+            }
+          }
+        }
+      };
+
+      document.addEventListener('paste', handlePaste);
+      const cleanup = () => { document.removeEventListener('paste', handlePaste); closeModal(); };
+      document.getElementById('m-close').onclick = cleanup;
+      document.getElementById('m-cancel').onclick = cleanup;
+
+      const dz = document.getElementById('post-dropzone');
+      const fi = document.getElementById('post-file-input');
+      dz.onclick = () => fi.click();
+      fi.onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
+      dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('border-violet-500'); };
+      dz.ondragleave = () => dz.classList.remove('border-violet-500');
+      dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove('border-violet-500'); addFiles(e.dataTransfer.files); };
+
+      document.getElementById('form-post').onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('post-submit-btn');
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Загрузка...</span>`;
+        lucide.createIcons({ root: btn });
+
+        try {
+          const uploaded = [];
+          for (const f of pendingFiles) {
+            const meta = await uploadFileToStorage(f);
+            uploaded.push(meta);
+          }
+
+          const { error } = await sb.from('posts').insert({
+            topic_id: topicId,
+            title: document.getElementById('post-title').value.trim(),
+            content: document.getElementById('post-content').value.trim(),
+            author_name: state.currentUser.full_name,
+            author_role: state.currentUser.role,
+            attachments: uploaded,
+            is_locked: false
+          });
+          if (error) throw error;
+
+          cleanup();
+          showToast('Запись успешно добавлена!', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Ошибка загрузки файлов или сохранения', 'error');
+          btn.disabled = false;
+          btn.innerHTML = `<span>Сохранить</span>`;
+        }
+      };
+    }
+
+    /* ---------------------------------------------------------
+       8. TAB 2: ОБЩАЯ ДОСКА (MIRO-STYLE REALTIME)
+       --------------------------------------------------------- */
+    const wbViewport = document.getElementById('wb-viewport');
+    const wbWorld = document.getElementById('wb-world');
+    const wbSvgLayer = document.getElementById('wb-svg-layer');
+    const wbItemsLayer = document.getElementById('wb-items-layer');
+
+    function updateWbTransform() {
+      const { panX, panY, scale } = state.wb;
+      wbWorld.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      document.getElementById('wb-zoom-label').textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function screenToWorld(clientX, clientY) {
+      const rect = wbViewport.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - state.wb.panX) / state.wb.scale,
+        y: (clientY - rect.top - state.wb.panY) / state.wb.scale
+      };
+    }
+
+    function setWbTool(tool) {
+      state.wb.tool = tool;
+      document.querySelectorAll('.wb-tool-btn').forEach(btn => {
+        const active = btn.dataset.wbTool === tool;
+        btn.className = active
+          ? 'wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 bg-violet-500/20 text-violet-400 cursor-pointer shrink-0'
+          : 'wb-tool-btn p-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 text-secondary hover:bg-elevated cursor-pointer shrink-0';
+      });
+
+      const optBar = document.getElementById('wb-options-bar');
+      const colorPicker = document.getElementById('wb-color-picker');
+      const penWrap = document.getElementById('wb-pen-size-wrap');
+
+      if (['sticky', 'draw', 'rect', 'circle'].includes(tool)) {
+        optBar.classList.remove('hidden');
+        penWrap.classList.toggle('hidden', tool !== 'draw');
+        penWrap.classList.toggle('flex', tool === 'draw');
+
+        const palette = tool === 'sticky' ? STICKY_COLORS.map(c => c.hex) : DRAW_COLORS;
+        const current = tool === 'sticky' ? state.wb.stickyColor : state.wb.drawColor;
+        colorPicker.innerHTML = palette.map(hex => `
+          <button data-wb-col="${hex}" class="w-5 h-5 rounded-full border-2 transition cursor-pointer ${current === hex ? 'border-white scale-110' : 'border-white/20'}" style="background:${hex}"></button>
+        `).join('');
+        colorPicker.querySelectorAll('[data-wb-col]').forEach(b => {
+          b.onclick = () => {
+            if (tool === 'sticky') state.wb.stickyColor = b.dataset.wbCol;
+            else state.wb.drawColor = b.dataset.wbCol;
+            setWbTool(tool);
+          };
+        });
+      } else {
+        optBar.classList.add('hidden');
+      }
+
+      wbViewport.style.cursor = tool === 'pan' ? 'grab' : (tool === 'draw' ? 'crosshair' : 'default');
+    }
+
+    document.querySelectorAll('.wb-tool-btn').forEach(btn => {
+      btn.onclick = () => setWbTool(btn.dataset.wbTool);
+    });
+    document.getElementById('wb-pen-size').oninput = (e) => { state.wb.penSize = Number(e.target.value); };
+
+    // Zoom Controls (centered on cursor for wheel)
+    wbViewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = wbViewport.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const prevScale = state.wb.scale;
+      const nextScale = Math.min(2.4, Math.max(0.3, prevScale + (e.deltaY < 0 ? 0.1 : -0.1)));
+      const ratio = nextScale / prevScale;
+      state.wb.panX = mx - (mx - state.wb.panX) * ratio;
+      state.wb.panY = my - (my - state.wb.panY) * ratio;
+      state.wb.scale = nextScale;
+      updateWbTransform();
+    }, { passive: false });
+
+    document.getElementById('wb-zoom-in').onclick = () => { state.wb.scale = Math.min(2.4, state.wb.scale + 0.15); updateWbTransform(); };
+    document.getElementById('wb-zoom-out').onclick = () => { state.wb.scale = Math.max(0.3, state.wb.scale - 0.15); updateWbTransform(); };
+    document.getElementById('wb-zoom-reset').onclick = () => { state.wb.scale = 1; state.wb.panX = -1900; state.wb.panY = -2000; updateWbTransform(); };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && state.activeTab === 'whiteboard' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        state.wb.spacePressed = true;
+        wbViewport.style.cursor = 'grab';
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        state.wb.spacePressed = false;
+        if (state.wb.tool !== 'pan') wbViewport.style.cursor = 'default';
+      }
+    });
+
+    // Image Upload & Ctrl+V Paste onto Whiteboard
+    async function placeImageOnBoard(file) {
+      if (!canWrite()) return showToast('У вас режим только чтения', 'warning');
+      try {
+        showToast('Загрузка изображения на доску...', 'info');
+        const meta = await uploadFileToStorage(file);
+        const rect = wbViewport.getBoundingClientRect();
+        const center = screenToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        await sb.from('board_items').insert({
+          type: 'image',
+          x: Math.round(center.x - 140),
+          y: Math.round(center.y - 100),
+          width: 280,
+          height: 200,
+          content: meta.url,
+          color: meta.storagePath,
+          author_name: state.currentUser.full_name
+        });
+        showToast('Картинка добавлена на доску!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Ошибка загрузки картинки', 'error');
+      }
+    }
+
+    document.getElementById('wb-btn-image').onclick = () => {
+      if (!canWrite()) return showToast('У вас режим только чтения', 'warning');
+      document.getElementById('wb-image-input').click();
+    };
+    document.getElementById('wb-image-input').onchange = (e) => {
+      if (e.target.files?.[0]) placeImageOnBoard(e.target.files[0]);
+      e.target.value = '';
+    };
+    window.addEventListener('paste', (e) => {
+      if (state.activeTab !== 'whiteboard' || !document.getElementById('modal-root').classList.contains('hidden')) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) placeImageOnBoard(f);
+        }
+      }
+    });
+
+    // Pointer Events on Canvas
+    let panStart = { x: 0, y: 0, panX: 0, panY: 0 };
+    wbViewport.addEventListener('pointerdown', async (e) => {
+      if (e.target.closest('.wb-item-card')) return;
+
+      if (e.button === 1 || state.wb.tool === 'pan' || state.wb.spacePressed) {
+        state.wb.isPanning = true;
+        panStart = { x: e.clientX, y: e.clientY, panX: state.wb.panX, panY: state.wb.panY };
+        wbViewport.style.cursor = 'grabbing';
+        return;
+      }
+
+      if (state.wb.tool === 'select') {
+        selectWbItem(null);
+        return;
+      }
+
+      if (!canWrite()) return showToast('У вас режим только чтения', 'warning');
+
+      const pt = screenToWorld(e.clientX, e.clientY);
+
+      if (state.wb.tool === 'sticky') {
+        await sb.from('board_items').insert({
+          type: 'sticky',
+          x: Math.round(pt.x - 100),
+          y: Math.round(pt.y - 80),
+          width: 200,
+          height: 160,
+          content: '',
+          color: state.wb.stickyColor,
+          author_name: state.currentUser.full_name
+        });
+        setWbTool('select');
+      } else if (state.wb.tool === 'text') {
+        await sb.from('board_items').insert({
+          type: 'text',
+          x: Math.round(pt.x - 80),
+          y: Math.round(pt.y - 20),
+          width: 180,
+          height: 44,
+          content: 'Новая надпись',
+          color: '#7c3aed',
+          author_name: state.currentUser.full_name
+        });
+        setWbTool('select');
+      } else if (state.wb.tool === 'rect' || state.wb.tool === 'circle') {
+        await sb.from('board_items').insert({
+          type: state.wb.tool,
+          x: Math.round(pt.x - 75),
+          y: Math.round(pt.y - 55),
+          width: 150,
+          height: state.wb.tool === 'circle' ? 150 : 110,
+          color: state.wb.drawColor,
+          author_name: state.currentUser.full_name
+        });
+        setWbTool('select');
+      } else if (state.wb.tool === 'draw') {
+        state.wb.drawingStroke = {
+          points: [{ x: Math.round(pt.x), y: Math.round(pt.y) }],
+          color: state.wb.drawColor,
+          width: state.wb.penSize
+        };
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (state.wb.isPanning) {
+        state.wb.panX = panStart.panX + (e.clientX - panStart.x);
+        state.wb.panY = panStart.panY + (e.clientY - panStart.y);
+        updateWbTransform();
+      } else if (state.wb.drawingStroke) {
+        const pt = screenToWorld(e.clientX, e.clientY);
+        const pts = state.wb.drawingStroke.points;
+        const last = pts[pts.length - 1];
+        if (Math.hypot(pt.x - last.x, pt.y - last.y) > 4) {
+          pts.push({ x: Math.round(pt.x), y: Math.round(pt.y) });
+          renderWhiteboardStrokes();
+        }
+      }
+    });
+
+    window.addEventListener('pointerup', async () => {
+      if (state.wb.isPanning) {
+        state.wb.isPanning = false;
+        wbViewport.style.cursor = state.wb.tool === 'pan' ? 'grab' : 'default';
+      }
+      if (state.wb.drawingStroke) {
+        const stroke = state.wb.drawingStroke;
+        state.wb.drawingStroke = null;
+        if (stroke.points.length > 1) {
+          await sb.from('board_items').insert({
+            type: 'draw',
+            x: 0,
+            y: 0,
+            width: stroke.width,
+            height: 0,
+            color: stroke.color,
+            points: stroke.points,
+            author_name: state.currentUser.full_name
+          });
+        }
+        renderWhiteboardStrokes();
+      }
+    });
+
+    function selectWbItem(id) {
+      state.wb.selectedId = id;
+      const ctxBar = document.getElementById('wb-context-bar');
+      const item = state.board_items.find(i => i.id === id);
+
+      document.querySelectorAll('.wb-item-card').forEach(el => {
+        const sel = el.dataset.id === id;
+        el.classList.toggle('wb-item-selected', sel);
+        el.classList.toggle('ring-2', sel);
+        el.classList.toggle('ring-violet-500', sel);
+      });
+
+      if (!item) {
+        ctxBar.classList.add('hidden');
+        return;
+      }
+
+      ctxBar.classList.remove('hidden');
+      document.getElementById('wb-ctx-author').textContent = item.author_name || '';
+
+      const canModify = isAdmin() || (canWrite() && item.author_name === state.currentUser?.full_name);
+      document.getElementById('wb-ctx-delete').classList.toggle('hidden', !canModify);
+
+      const colorsWrap = document.getElementById('wb-ctx-colors');
+      if (canWrite() && ['sticky', 'rect', 'circle'].includes(item.type)) {
+        const pal = item.type === 'sticky' ? STICKY_COLORS.map(c => c.hex) : DRAW_COLORS.slice(0, 6);
+        colorsWrap.innerHTML = pal.map(hex => `
+          <button data-ctx-col="${hex}" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:${hex}"></button>
+        `).join('');
+        colorsWrap.querySelectorAll('[data-ctx-col]').forEach(b => {
+          b.onclick = async () => {
+            await sb.from('board_items').update({ color: b.dataset.ctxCol }).eq('id', item.id);
+          };
+        });
+      } else {
+        colorsWrap.innerHTML = '';
+      }
+    }
+
+    document.getElementById('wb-ctx-delete').onclick = async () => {
+      const item = state.board_items.find(i => i.id === state.wb.selectedId);
+      if (!item) return;
+      if (item.type === 'image' && item.color && item.color.startsWith('uploads/')) {
+        await deleteStoragePaths([item.color]);
+      }
+      await sb.from('board_items').delete().eq('id', item.id);
+      selectWbItem(null);
+      showToast('Элемент удалён', 'info');
+    };
+
+    document.getElementById('wb-btn-clear').onclick = () => {
+      if (!isAdmin()) return;
+      showConfirmModal('Очистить всю доску?', 'Все элементы на доске будут удалены для всех участников.', async () => {
+        const imgPaths = state.board_items.filter(i => i.type === 'image' && i.color?.startsWith('uploads/')).map(i => i.color);
+        await deleteStoragePaths(imgPaths);
+        await sb.from('board_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+        selectWbItem(null);
+        showToast('Доска очищена', 'info');
+      }, 'Очистить');
+    };
+
+    function pointsToPath(pts = []) {
+      if (!pts.length) return '';
+      return 'M ' + pts.map(p => `${p.x} ${p.y}`).join(' L ');
+    }
+
+    function renderWhiteboardStrokes() {
+      const strokes = state.board_items.filter(i => i.type === 'draw');
+      let html = strokes.map(s => `
+        <path d="${pointsToPath(s.points)}" fill="none" stroke="${s.color || '#7c3aed'}" stroke-width="${s.width || 4}" stroke-linecap="round" stroke-linejoin="round" />
+      `).join('');
+      if (state.wb.drawingStroke && state.wb.drawingStroke.points.length > 1) {
+        html += `<path d="${pointsToPath(state.wb.drawingStroke.points)}" fill="none" stroke="${state.wb.drawingStroke.color}" stroke-width="${state.wb.drawingStroke.width}" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+      wbSvgLayer.innerHTML = html;
+    }
+
+    function renderWhiteboardItems() {
+      renderWhiteboardStrokes();
+      const domItems = state.board_items.filter(i => i.type !== 'draw');
+      wbItemsLayer.innerHTML = '';
+
+      domItems.forEach(item => {
+        const el = document.createElement('div');
+        el.dataset.id = item.id;
+        const isSel = state.wb.selectedId === item.id;
+        el.className = `wb-item-card absolute cursor-move select-none ${isSel ? 'wb-item-selected ring-2 ring-violet-500' : ''}`;
+        el.style.left = `${item.x}px`;
+        el.style.top = `${item.y}px`;
+        el.style.width = `${item.width || 200}px`;
+        if (item.type !== 'text') el.style.height = `${item.height || 140}px`;
+
+        if (item.type === 'sticky') {
+          const isDarkSticky = item.color === '#1e1e26';
+          el.style.backgroundColor = item.color || '#fef08a';
+          el.style.color = isDarkSticky ? '#f4f4f5' : '#18181b';
+          el.classList.add('rounded-2xl', 'p-3.5', 'shadow-xl', 'flex', 'flex-col', 'justify-between', 'border', 'border-black/15');
+          el.innerHTML = `
+            <textarea placeholder="Двойной клик для ввода..." class="w-full flex-1 bg-transparent resize-none outline-none text-xs font-medium leading-relaxed" style="color:inherit" ${!canWrite() ? 'readonly' : ''}>${escapeHtml(item.content || '')}</textarea>
+            <div class="text-[10px] opacity-60 pt-1.5 border-t border-black/10 truncate">${escapeHtml(item.author_name || '')}</div>
+            <div class="wb-resize-handle"></div>
+          `;
+          const ta = el.querySelector('textarea');
+          ta.addEventListener('pointerdown', e => e.stopPropagation());
+          ta.addEventListener('change', () => sb.from('board_items').update({ content: ta.value }).eq('id', item.id));
+        } else if (item.type === 'text') {
+          el.classList.add('px-3', 'py-2', 'rounded-xl', 'bg-glass', 'border', 'border-subtle', 'shadow-md');
+          el.innerHTML = `<input type="text" value="${escapeHtml(item.content || '')}" class="w-full bg-transparent outline-none text-sm font-semibold text-primary" ${!canWrite() ? 'readonly' : ''} />`;
+          const inp = el.querySelector('input');
+          inp.addEventListener('pointerdown', e => e.stopPropagation());
+          inp.addEventListener('change', () => sb.from('board_items').update({ content: inp.value }).eq('id', item.id));
+        } else if (item.type === 'rect' || item.type === 'circle') {
+          el.style.borderColor = item.color || '#7c3aed';
+          el.style.backgroundColor = `${item.color || '#7c3aed'}1e`;
+          el.classList.add(item.type === 'circle' ? 'rounded-full' : 'rounded-2xl', 'border-2');
+          el.innerHTML = `<div class="wb-resize-handle"></div>`;
+        } else if (item.type === 'image') {
+          el.classList.add('rounded-2xl', 'overflow-hidden', 'border', 'border-subtle', 'shadow-xl', 'bg-surface', 'p-1');
+          el.innerHTML = `
+            <img src="${item.content}" class="w-full h-full object-contain rounded-xl pointer-events-none block" />
+            <div class="wb-resize-handle"></div>
+          `;
+        }
+
+        // Dragging
+        el.addEventListener('pointerdown', (e) => {
+          if (e.target.classList.contains('wb-resize-handle')) return;
+          e.stopPropagation();
+          selectWbItem(item.id);
+          if (!canWrite()) return;
+          const sx = e.clientX, sy = e.clientY, ox = item.x, oy = item.y;
+          const onMove = (ev) => {
+            el.style.left = `${Math.round(ox + (ev.clientX - sx) / state.wb.scale)}px`;
+            el.style.top = `${Math.round(oy + (ev.clientY - sy) / state.wb.scale)}px`;
+          };
+          const onUp = async (ev) => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            const nx = Math.round(ox + (ev.clientX - sx) / state.wb.scale);
+            const ny = Math.round(oy + (ev.clientY - sy) / state.wb.scale);
+            if (Math.abs(nx - ox) > 2 || Math.abs(ny - oy) > 2) {
+              await sb.from('board_items').update({ x: nx, y: ny }).eq('id', item.id);
+            }
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+
+        // Corner Resize
+        const handle = el.querySelector('.wb-resize-handle');
+        if (handle) {
+          handle.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            if (!canWrite()) return;
+            const sx = e.clientX, sy = e.clientY;
+            const ow = item.width || 200, oh = item.height || 140;
+            const onMove = (ev) => {
+              const nw = Math.max(80, Math.round(ow + (ev.clientX - sx) / state.wb.scale));
+              const nh = Math.max(60, Math.round(oh + (ev.clientY - sy) / state.wb.scale));
+              el.style.width = `${nw}px`;
+              el.style.height = `${nh}px`;
+            };
+            const onUp = async (ev) => {
+              window.removeEventListener('pointermove', onMove);
+              window.removeEventListener('pointerup', onUp);
+              const nw = Math.max(80, Math.round(ow + (ev.clientX - sx) / state.wb.scale));
+              const nh = Math.max(60, Math.round(oh + (ev.clientY - sy) / state.wb.scale));
+              await sb.from('board_items').update({ width: nw, height: nh }).eq('id', item.id);
+            };
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+          });
+        }
+
+        wbItemsLayer.appendChild(el);
+      });
+    }
+
+    /* ---------------------------------------------------------
+       9. TAB 3: ВОПРОС-ОТВЕТ
+       --------------------------------------------------------- */
+    function renderQA() {
+      const container = document.getElementById('tab-qa');
+      let list = [...state.questions].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      if (state.qaSubjectFilter !== 'all') list = list.filter(q => q.subject_id === state.qaSubjectFilter);
+      if (state.qaSearch) {
+        const s = state.qaSearch.toLowerCase();
+        list = list.filter(q => q.title.toLowerCase().includes(s) || (q.body || '').toLowerCase().includes(s));
+      }
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-primary">Вопрос-Ответ</h1>
+              <p class="text-sm text-secondary mt-1">Задавайте вопросы по учебным темам и отвечайте одногруппникам</p>
+            </div>
+            ${canWrite() ? `
+              <button id="btn-ask-question" class="btn-accent px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Задать вопрос
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Search & Subject Filter -->
+          <div class="card-surface rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="qa-search-input" type="text" value="${escapeHtml(state.qaSearch)}" placeholder="Поиск по вопросам..." class="input-field w-full pl-10 pr-3.5 py-2 rounded-xl text-xs" />
+            </div>
+            <select id="qa-subject-select" class="input-field px-3 py-2 rounded-xl text-xs">
+              <option value="all">Все предметы</option>
+              ${state.subjects.map(s => `<option value="${s.id}" ${state.qaSubjectFilter === s.id ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}
+            </select>
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="card-surface rounded-2xl p-10 text-center">
+              <i data-lucide="message-square" class="w-9 h-9 text-muted mx-auto mb-3"></i>
+              <p class="text-sm font-medium text-primary">Вопросов пока нет</p>
+              <p class="text-xs text-secondary mt-1">Нажмите «Задать вопрос» и прикрепите тему из каталога.</p>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${list.map(q => {
+                const qAnswers = state.answers
+                  .filter(a => a.question_id === q.id)
+                  .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+                const isOpen = state.openQuestionIds.has(q.id);
+                const canDelQ = isAdmin() || (canWrite() && q.author_name === state.currentUser?.full_name);
+
+                return `
+                  <div class="card-surface rounded-2xl overflow-hidden">
+                    <div class="p-5">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-2 min-w-0 flex-1">
+                          ${q.subject_title ? `
+                            <button data-jump-sub="${q.subject_id || ''}" data-jump-top="${q.topic_id || ''}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-violet-500/12 text-violet-400 border border-violet-500/25 hover:bg-violet-500/20 transition cursor-pointer">
+                              <span>📚 ${escapeHtml(q.subject_title)}${q.topic_title ? ` → ${escapeHtml(q.topic_title)}` : ''}</span>
+                            </button>
+                          ` : ''}
+                          <h3 class="text-base font-bold text-primary">${escapeHtml(q.title)}</h3>
+                          <p class="text-xs sm:text-sm text-secondary whitespace-pre-line leading-relaxed">${linkifyText(q.body)}</p>
+                          <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-muted">
+                            <span>${escapeHtml(q.author_name)}</span>
+                            ${getRoleBadgeHtml(q.author_role)}
+                            <span>•</span>
+                            <span>${formatDate(q.created_at)}</span>
+                          </div>
+                        </div>
+                        ${canDelQ ? `
+                          <button data-del-q="${q.id}" title="Удалить вопрос" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer shrink-0">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                          </button>
+                        ` : ''}
+                      </div>
+
+                      <div class="mt-4 pt-3 border-t border-subtle">
+                        <button data-toggle-answers="${q.id}" class="text-xs font-medium text-violet-400 hover:text-violet-300 inline-flex items-center gap-1.5 cursor-pointer">
+                          <i data-lucide="message-circle" class="w-4 h-4"></i>
+                          <span>Ответы (${qAnswers.length})</span>
+                          <i data-lucide="chevron-down" class="w-3.5 h-3.5 chevron-rotate ${isOpen ? 'open' : ''}"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="accordion-content ${isOpen ? 'open' : ''}">
+                      <div class="accordion-inner bg-elevated/40 border-t border-subtle">
+                        <div class="p-4 sm:px-5 space-y-3">
+                          ${qAnswers.length === 0 ? `
+                            <div class="text-xs text-muted">Ответов пока нет. Напишите первый ответ ниже!</div>
+                          ` : qAnswers.map(ans => {
+                            const canDelA = isAdmin() || (canWrite() && ans.author_name === state.currentUser?.full_name);
+                            return `
+                              <div class="p-3.5 rounded-xl bg-surface border border-subtle flex items-start justify-between gap-3">
+                                <div class="min-w-0 flex-1">
+                                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-semibold text-primary">${escapeHtml(ans.author_name)}</span>
+                                    ${getRoleBadgeHtml(ans.author_role)}
+                                    <span class="text-[10px] text-muted">${formatDate(ans.created_at)}</span>
+                                  </div>
+                                  <p class="text-xs text-secondary whitespace-pre-line leading-relaxed">${linkifyText(ans.body)}</p>
+                                </div>
+                                ${canDelA ? `
+                                  <button data-del-ans="${ans.id}" class="p-1 rounded-lg text-muted hover:text-rose-400 cursor-pointer shrink-0" title="Удалить ответ">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                  </button>
+                                ` : ''}
+                              </div>
+                            `;
+                          }).join('')}
+
+                          ${canWrite() ? `
+                            <form data-reply-form="${q.id}" class="flex gap-2 pt-2">
+                              <input type="text" required placeholder="Написать ответ..." class="input-field flex-1 px-3.5 py-2 rounded-xl text-xs" />
+                              <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer shrink-0">Ответить</button>
+                            </form>
+                          ` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      const btnAsk = document.getElementById('btn-ask-question');
+      if (btnAsk) btnAsk.onclick = openCreateQuestionModal;
+      document.getElementById('qa-search-input').oninput = (e) => { state.qaSearch = e.target.value; renderQA(); };
+      document.getElementById('qa-subject-select').onchange = (e) => { state.qaSubjectFilter = e.target.value; renderQA(); };
+
+      container.querySelectorAll('[data-toggle-answers]').forEach(b => {
+        b.onclick = () => {
+          const id = b.dataset.toggleAnswers;
+          if (state.openQuestionIds.has(id)) state.openQuestionIds.delete(id);
+          else state.openQuestionIds.add(id);
+          renderQA();
+        };
+      });
+
+      container.querySelectorAll('[data-jump-sub]').forEach(b => {
+        b.onclick = () => {
+          const sid = b.dataset.jumpSub;
+          const tid = b.dataset.jumpTop;
+          if (!sid) return;
+          state.selectedSubjectId = sid;
+          if (tid) state.openTopicIds.add(tid);
+          switchTab('catalog');
+          renderSidebarSubjects();
+          if (tid) {
+            setTimeout(() => {
+              document.getElementById(`topic-block-${tid}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+          }
+        };
+      });
+
+      container.querySelectorAll('[data-del-q]').forEach(b => {
+        b.onclick = () => {
+          showConfirmModal('Удалить вопрос?', 'Вопрос и все ответы будут удалены.', async () => {
+            await sb.from('questions').delete().eq('id', b.dataset.delQ);
+            showToast('Вопрос удалён', 'info');
+          });
+        };
+      });
+
+      container.querySelectorAll('[data-del-ans]').forEach(b => {
+        b.onclick = async () => {
+          await sb.from('answers').delete().eq('id', b.dataset.delAns);
+          showToast('Ответ удалён', 'info');
+        };
+      });
+
+      container.querySelectorAll('[data-reply-form]').forEach(form => {
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          const inp = form.querySelector('input');
+          const body = inp.value.trim();
+          if (!body) return;
+          const { error } = await sb.from('answers').insert({
+            question_id: form.dataset.replyForm,
+            body,
+            author_name: state.currentUser.full_name,
+            author_role: state.currentUser.role
+          });
+          if (error) return showToast('Ошибка отправки ответа', 'error');
+          inp.value = '';
+          state.openQuestionIds.add(form.dataset.replyForm);
+          showToast('Ответ опубликован!', 'success');
+        };
+      });
+
+      lucide.createIcons({ root: container });
+    }
+
+    function openCreateQuestionModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Задать вопрос</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-question" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Заголовок вопроса</label>
+            <input id="q-title" type="text" required placeholder="Например: Вопрос по 3 лабораторной работе" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Подробное описание</label>
+            <textarea id="q-body" rows="3" required placeholder="Опишите ваш вопрос..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1.5">Закрепить предмет</label>
+              <select id="q-sub" class="input-field w-full px-3 py-2 rounded-xl text-xs">
+                <option value="">Без предмета</option>
+                ${state.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.title)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1.5">Закрепить тему</label>
+              <select id="q-top" class="input-field w-full px-3 py-2 rounded-xl text-xs">
+                <option value="">Без темы</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Опубликовать</button>
+          </div>
+        </form>
+      `, 'max-w-xl');
+
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+
+      document.getElementById('q-sub').onchange = () => {
+        const sid = document.getElementById('q-sub').value;
+        const topics = state.topics.filter(t => t.subject_id === sid);
+        document.getElementById('q-top').innerHTML = `<option value="">Без темы</option>` +
+          topics.map(t => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join('');
+      };
+
+      document.getElementById('form-question').onsubmit = async (e) => {
+        e.preventDefault();
+        const sid = document.getElementById('q-sub').value || null;
+        const tid = document.getElementById('q-top').value || null;
+        const subObj = state.subjects.find(s => s.id === sid);
+        const topObj = state.topics.find(t => t.id === tid);
+
+        const { error } = await sb.from('questions').insert({
+          title: document.getElementById('q-title').value.trim(),
+          body: document.getElementById('q-body').value.trim(),
+          subject_id: sid,
+          topic_id: tid,
+          subject_title: subObj ? subObj.title : '',
+          topic_title: topObj ? topObj.title : '',
+          author_name: state.currentUser.full_name,
+          author_role: state.currentUser.role
+        });
+        if (error) return showToast('Ошибка публикации вопроса', 'error');
+        closeModal();
+        showToast('Вопрос опубликован!', 'success');
+      };
+    }
+
+    /* ---------------------------------------------------------
+       10. TAB 4: УЧАСТНИКИ (ADMIN ACCESS CONTROL)
+       --------------------------------------------------------- */
+    function renderMembers() {
+      const container = document.getElementById('tab-members');
+      let list = [...state.portal_users].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      if (state.membersRoleFilter === 'restricted') {
+        list = list.filter(u => u.status !== 'active');
+      } else if (state.membersRoleFilter !== 'all') {
+        list = list.filter(u => u.role === state.membersRoleFilter);
+      }
+      if (state.membersSearch) {
+        const s = state.membersSearch.toLowerCase();
+        list = list.filter(u => u.full_name.toLowerCase().includes(s));
+      }
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-up">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-primary">Участники</h1>
+            <p class="text-sm text-secondary mt-1">Все пользователи портала группы 02ИМо8581 (${state.portal_users.length})</p>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="members-search-input" type="text" value="${escapeHtml(state.membersSearch)}" placeholder="Поиск по ФИО..." class="input-field w-full pl-10 pr-3.5 py-2 rounded-xl text-xs" />
+            </div>
+            <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-input border border-subtle text-xs">
+              ${[
+                { id: 'all', label: 'Все' },
+                { id: 'teacher', label: 'Преподаватели' },
+                { id: 'student', label: 'Ученики' },
+                { id: 'admin', label: 'Админы' },
+                { id: 'restricted', label: 'Ограниченные' }
+              ].map(t => `
+                <button data-m-filter="${t.id}" class="px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${state.membersRoleFilter === t.id ? 'bg-violet-500/20 text-violet-400' : 'text-secondary hover:text-primary'}">${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(u => {
+              let statusBadge = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">Активен</span>`;
+              if (u.status === 'readonly') statusBadge = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25">Только чтение</span>`;
+              if (u.status === 'banned') statusBadge = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25">Заблокирован</span>`;
+
+              return `
+                <div class="card-surface rounded-2xl p-4 flex flex-col justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center font-bold text-sm shrink-0">
+                      ${getInitials(u.full_name)}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-bold text-primary truncate">${escapeHtml(u.full_name)}</span>
+                        ${u.id === state.currentUser?.id ? `<span class="text-[10px] text-muted">(Вы)</span>` : ''}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                        ${getRoleBadgeHtml(u.role)}
+                        ${statusBadge}
+                      </div>
+                      <div class="text-[11px] text-muted mt-1.5">Регистрация: ${formatDate(u.created_at)}</div>
+                    </div>
+                  </div>
+
+                  ${isAdmin() && u.role !== 'admin' ? `
+                    <div class="pt-3 border-t border-subtle flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button data-set-status="${u.id}" data-st="active" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'active' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'btn-ghost text-secondary'}">Активен</button>
+                        <button data-set-status="${u.id}" data-st="readonly" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'readonly' ? 'bg-amber-500/20 text-amber-400 border-amber-500/30' : 'btn-ghost text-secondary'}">Только чтение</button>
+                        <button data-set-status="${u.id}" data-st="banned" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'banned' ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' : 'btn-ghost text-secondary'}">Заблокирован</button>
+                      </div>
+                      <button data-del-user="${u.id}" title="Удалить из списка" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('members-search-input').oninput = (e) => { state.membersSearch = e.target.value; renderMembers(); };
+      container.querySelectorAll('[data-m-filter]').forEach(b => {
+        b.onclick = () => { state.membersRoleFilter = b.dataset.mFilter; renderMembers(); };
+      });
+      container.querySelectorAll('[data-set-status]').forEach(b => {
+        b.onclick = async () => {
+          const { error } = await sb.from('portal_users').update({ status: b.dataset.st }).eq('id', b.dataset.setStatus);
+          if (error) showToast('Ошибка обновления статуса', 'error');
+          else showToast('Статус пользователя обновлён', 'success');
+        };
+      });
+      container.querySelectorAll('[data-del-user]').forEach(b => {
+        b.onclick = () => {
+          showConfirmModal('Удалить участника?', 'Пользователь будет удалён из списка участников.', async () => {
+            await sb.from('portal_users').delete().eq('id', b.dataset.delUser);
+            showToast('Участник удалён', 'info');
+          });
+        };
+      });
+      lucide.createIcons({ root: container });
+    }
+
+    /* ---------------------------------------------------------
+       11. GLOBAL MODAL/LIGHTBOX & BOOTSTRAP
+       --------------------------------------------------------- */
+    document.getElementById('modal-root').onclick = (e) => { if (e.target.id === 'modal-root') closeModal(); };
+    document.getElementById('lightbox-close').onclick = () => document.getElementById('lightbox').classList.add('hidden');
+    document.getElementById('lightbox').onclick = (e) => { if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.add('hidden'); };
+
+    (async function boot() {
+      applyTheme(state.theme);
+      lucide.createIcons();
+      try {
+        const saved = localStorage.getItem('portal_session');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.id && parsed.full_name && parsed.role) {
+            state.currentUser = parsed;
+            await enterApp();
+          }
+        }
+      } catch (e) {
+        localStorage.removeItem('portal_session');
+      }
+    })();
+  </script>
+</body>
+</html>
