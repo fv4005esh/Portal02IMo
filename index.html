@@ -24,43 +24,43 @@
        DESIGN TOKENS: DARKNESS (DEFAULT) & LIGHT THEME
        ========================================================= */
     :root {
-      --bg-base: #09090b;
-      --bg-surface: #111114;
-      --bg-elevated: #17171c;
-      --bg-hover: #1f1f26;
-      --bg-input: #0d0d10;
+      --bg-base: #0b0b0f;
+      --bg-surface: #121218;
+      --bg-elevated: #16161e;
+      --bg-hover: #1e1e28;
+      --bg-input: #0e0e14;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #f4f4f5;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --accent: #7c3aed;
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1b0;
+      --text-muted: #717182;
+      --accent: #7c5cff;
       --accent-2: #6366f1;
-      --accent-soft: rgba(124, 58, 237, 0.15);
-      --accent-glow: rgba(124, 58, 237, 0.35);
+      --accent-soft: rgba(124, 92, 255, 0.16);
+      --accent-glow: rgba(124, 92, 255, 0.36);
       --grid-dot: rgba(255, 255, 255, 0.12);
       --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.45);
-      --glass-bg: rgba(17, 17, 20, 0.85);
+      --glass-bg: rgba(18, 18, 24, 0.86);
     }
 
     html.light {
-      --bg-base: #f8fafc;
+      --bg-base: #f6f7fb;
       --bg-surface: #ffffff;
-      --bg-elevated: #f1f5f9;
-      --bg-hover: #e2e8f0;
+      --bg-elevated: #f1f3f9;
+      --bg-hover: #e5e8f2;
       --bg-input: #f8fafc;
       --border-subtle: #e2e8f0;
       --border-strong: #cbd5e1;
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
-      --accent: #6366f1;
-      --accent-2: #7c3aed;
-      --accent-soft: rgba(99, 102, 241, 0.1);
-      --accent-glow: rgba(99, 102, 241, 0.25);
+      --accent: #6c4df6;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(108, 77, 246, 0.11);
+      --accent-glow: rgba(108, 77, 246, 0.25);
       --grid-dot: rgba(15, 23, 42, 0.14);
       --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-bg: rgba(255, 255, 255, 0.9);
     }
 
     * { box-sizing: border-box; }
@@ -152,7 +152,7 @@
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up { animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-fade-up { animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes modalIn {
       from { opacity: 0; transform: scale(0.95) translateY(8px); }
@@ -187,7 +187,7 @@
     }
     .nav-item.active {
       background-color: var(--accent-soft);
-      color: var(--accent-2);
+      color: var(--accent);
       font-weight: 600;
     }
     .nav-item.active::before {
@@ -231,7 +231,7 @@
       width: 12px;
       height: 12px;
       border-radius: 3px;
-      background: #6366f1;
+      background: #7c5cff;
       border: 2px solid #ffffff;
       cursor: nwse-resize;
       opacity: 0;
@@ -242,8 +242,8 @@
     /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.45); }
+    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 176, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 176, 0.45); }
 
     /* Toast Container */
     #toast-container {
@@ -270,13 +270,13 @@
   <!-- =========================================================
        AUTH / WELCOME SCREEN OVERLAY
        ========================================================= -->
-  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-base welcome-grid overflow-hidden">
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-base welcome-grid overflow-y-auto">
     <!-- Ambient Drifting Glow Orbs -->
-    <div class="pointer-events-none absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-25 animate-orb" style="background: radial-gradient(circle, #7c3aed, transparent 70%);"></div>
-    <div class="pointer-events-none absolute -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-20 animate-orb-delayed" style="background: radial-gradient(circle, #6366f1, transparent 70%);"></div>
+    <div class="pointer-events-none fixed -top-32 -left-24 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-25 animate-orb" style="background: radial-gradient(circle, #7c5cff, transparent 70%);"></div>
+    <div class="pointer-events-none fixed -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-20 animate-orb-delayed" style="background: radial-gradient(circle, #6366f1, transparent 70%);"></div>
 
     <!-- Step 1: Welcome Hero -->
-    <div id="welcome-step" class="relative z-10 w-full max-w-2xl text-center animate-fade-up">
+    <div id="welcome-step" class="relative z-10 w-full max-w-2xl text-center animate-fade-up my-auto">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono-code font-medium mb-6 border border-subtle bg-surface text-secondary shadow-lg">
         <span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span>
         02ИМо8581
@@ -296,17 +296,27 @@
       </button>
     </div>
 
-    <!-- Step 2: Login / Admin Card -->
-    <div id="login-step" class="hidden relative z-10 w-full max-w-md animate-fade-up">
-      <div class="card-surface rounded-3xl p-7 sm:p-8">
-        <!-- Standard Mode Header -->
-        <div id="login-header-standard" class="mb-6">
+    <!-- Step 2: Login / Register / Admin Card -->
+    <div id="login-step" class="hidden relative z-10 w-full max-w-md animate-fade-up my-auto">
+      <div class="card-surface rounded-3xl p-6 sm:p-8">
+
+        <!-- Standard Mode Header & Tabs -->
+        <div id="login-header-standard" class="mb-5">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-mono-code font-semibold uppercase tracking-wider text-violet-400">02ИМо8581</span>
             <button id="btn-back-welcome" type="button" class="text-xs text-muted hover:text-primary transition cursor-pointer">← Назад</button>
           </div>
           <h2 class="text-2xl font-bold text-primary">Вход на портал</h2>
-          <p class="text-sm text-secondary mt-1">Выберите роль, введите ФИО и ключ доступа.</p>
+
+          <!-- Mode Switcher Tabs: Existing Login vs New Profile -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 mt-4 rounded-xl bg-input border border-subtle">
+            <button type="button" id="tab-auth-login" class="py-2 px-2 rounded-lg text-xs font-semibold transition bg-violet-500/20 text-violet-400 border border-violet-500/30 cursor-pointer">
+              Войти по ФИО / нику
+            </button>
+            <button type="button" id="tab-auth-register" class="py-2 px-2 rounded-lg text-xs font-medium transition text-secondary hover:text-primary border border-transparent cursor-pointer">
+              Новый профиль
+            </button>
+          </div>
         </div>
 
         <!-- Admin Mode Header -->
@@ -316,16 +326,16 @@
               <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
               Панель администратора
             </span>
-            <button id="btn-back-standard" type="button" class="text-xs text-muted hover:text-primary transition cursor-pointer">Назад к обычному входу</button>
+            <button id="btn-back-standard" type="button" class="text-xs text-muted hover:text-primary transition cursor-pointer">← Обычный вход</button>
           </div>
           <h2 class="text-2xl font-bold text-primary">Вход админу</h2>
           <p class="text-sm text-secondary mt-1">Управление каталогами, записями и доступом участников.</p>
         </div>
 
         <form id="login-form" class="space-y-4">
-          <!-- Role Toggle Pills -->
-          <div id="role-switcher-wrap">
-            <label class="block text-xs font-medium text-secondary mb-2">Кто вы?</label>
+          <!-- Role Toggle Pills (ONLY in "Новый профиль" tab) -->
+          <div id="role-switcher-wrap" class="hidden">
+            <label class="block text-xs font-medium text-secondary mb-2">Ваша роль</label>
             <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-input border border-subtle">
               <button type="button" data-role="student" class="role-btn py-2.5 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 bg-violet-500/20 text-violet-400 border border-violet-500/30 cursor-pointer">
                 <i data-lucide="graduation-cap" class="w-4 h-4"></i>
@@ -338,10 +348,16 @@
             </div>
           </div>
 
-          <!-- Full Name -->
-          <div>
-            <label for="input-fullname" class="block text-xs font-medium text-secondary mb-1.5">ФИО</label>
-            <input id="input-fullname" type="text" required placeholder="Иванов Иван Иванович" class="input-field w-full px-4 py-3 rounded-xl text-sm" />
+          <!-- Full Name / Nickname with Live Suggestions & Match Hint -->
+          <div class="relative">
+            <label id="label-fullname" for="input-fullname" class="block text-xs font-medium text-secondary mb-1.5">Ваше ФИО или ник</label>
+            <input id="input-fullname" type="text" autocomplete="off" required placeholder="Например: Иванов Иван или Alexey" class="input-field w-full px-4 py-3 rounded-xl text-sm" />
+
+            <!-- Autocomplete Dropdown -->
+            <div id="login-suggestions" class="hidden absolute left-0 right-0 top-[calc(100%+4px)] z-30 rounded-xl bg-elevated border border-strong shadow-2xl max-h-44 overflow-y-auto divide-y divide-white/5"></div>
+
+            <!-- Live Profile Match Hint -->
+            <div id="login-match-hint" class="hidden mt-2 text-xs rounded-xl px-3 py-2"></div>
           </div>
 
           <!-- Access Key -->
@@ -350,14 +366,17 @@
             <input id="input-key" type="password" required placeholder="Введите ключ доступа" class="input-field w-full px-4 py-3 rounded-xl text-sm font-mono-code" />
           </div>
 
-          <!-- Error Box -->
-          <div id="login-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/25 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
-            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-            <span id="login-error-text">Неверный ключ доступа</span>
+          <!-- Error / Action Alert Box -->
+          <div id="login-error" class="hidden text-xs rounded-xl px-3.5 py-2.5 space-y-2">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+              <span id="login-error-text" class="leading-relaxed">Ошибка</span>
+            </div>
+            <div id="login-error-action" class="hidden pt-1"></div>
           </div>
 
           <button type="submit" id="btn-login-submit" class="btn-accent w-full py-3 rounded-xl font-semibold text-sm cursor-pointer flex items-center justify-center gap-2">
-            <span>Войти на портал</span>
+            <span id="btn-login-label">Войти на портал</span>
           </button>
         </form>
 
@@ -369,24 +388,6 @@
           </button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       BANNED ACCESS OVERLAY
-       ========================================================= -->
-  <div id="banned-overlay" class="hidden fixed inset-0 z-[75] bg-base/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="card-surface max-w-md w-full rounded-3xl p-8 text-center animate-modal">
-      <div class="w-16 h-16 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-5 border border-rose-500/25">
-        <i data-lucide="ban" class="w-8 h-8"></i>
-      </div>
-      <h2 class="text-xl font-bold text-primary mb-2">Доступ ограничен администратором</h2>
-      <p class="text-sm text-secondary mb-6">
-        Ваш аккаунт на учебном портале группы «02ИМо8581» был заблокирован. Для восстановления доступа обратитесь к администратору.
-      </p>
-      <button id="btn-banned-logout" class="btn-ghost px-5 py-2.5 rounded-xl text-sm font-medium cursor-pointer">
-        Выйти из аккаунта
-      </button>
     </div>
   </div>
 
@@ -423,7 +424,7 @@
       <!-- Brand Header -->
       <div class="p-5 border-b border-subtle flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white font-mono-code font-bold text-sm shadow-lg shadow-violet-500/25">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7c5cff] to-indigo-600 flex items-center justify-center text-white font-mono-code font-bold text-sm shadow-lg shadow-violet-500/25">
             02
           </div>
           <div>
@@ -537,7 +538,10 @@
         <div id="wb-context-bar" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-2 rounded-2xl bg-glass border border-subtle shadow-2xl text-xs">
           <span id="wb-ctx-author" class="text-muted pr-2 border-r border-subtle truncate max-w-[140px]"></span>
           <div id="wb-ctx-colors" class="flex items-center gap-1.5"></div>
-          <button id="wb-ctx-delete" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 cursor-pointer" title="Удалить элемент">
+          <button id="wb-ctx-edit" class="hidden p-1.5 rounded-lg text-secondary hover:text-violet-400 hover:bg-violet-500/15 cursor-pointer transition" title="Редактировать">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+          </button>
+          <button id="wb-ctx-delete" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 cursor-pointer transition" title="Удалить элемент">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
@@ -640,6 +644,9 @@
     const ACCESS_KEY_USER = '322';
     const ACCESS_KEY_ADMIN = '322leha';
 
+    // Consistent minimal inline SVG pencil icon for all Edit actions
+    const PENCIL_SVG = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>`;
+
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const state = {
@@ -656,6 +663,7 @@
       membersSearch: '',
       membersRoleFilter: 'all',
       isLoading: true,
+      knownProfiles: [], // Cached portal_users for live login search/hints
 
       // Synced tables
       portal_users: [],
@@ -671,7 +679,7 @@
       wb: {
         tool: 'select',
         stickyColor: '#fef08a',
-        drawColor: '#7c3aed',
+        drawColor: '#7c5cff',
         penSize: 4,
         selectedId: null,
         scale: 1,
@@ -689,12 +697,12 @@
       { hex: '#bbf7d0', text: '#18181b' },
       { hex: '#bfdbfe', text: '#18181b' },
       { hex: '#e9d5ff', text: '#18181b' },
-      { hex: '#1e1e26', text: '#f4f4f5' }
+      { hex: '#1e1e26', text: '#f4f4f6' }
     ];
-    const DRAW_COLORS = ['#7c3aed', '#6366f1', '#38bdf8', '#10b981', '#f59e0b', '#f43f5e', '#f4f4f5', '#09090b'];
+    const DRAW_COLORS = ['#7c5cff', '#6366f1', '#38bdf8', '#10b981', '#f59e0b', '#f43f5e', '#f4f4f6', '#0b0b0f'];
 
     /* ---------------------------------------------------------
-       2. UTILITY HELPERS
+       2. UTILITY & PERMISSION HELPERS
        --------------------------------------------------------- */
     function escapeHtml(str = '') {
       return String(str)
@@ -703,6 +711,16 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    // Normalize display name: trim edges & collapse double spaces
+    function normalizeName(str = '') {
+      return String(str).trim().replace(/\s+/g, ' ');
+    }
+
+    // Case-insensitive comparison key for names
+    function nameKey(str = '') {
+      return normalizeName(str).toLowerCase();
     }
 
     function linkifyText(str = '') {
@@ -723,10 +741,16 @@
     }
 
     function getInitials(name = '') {
-      const parts = name.trim().split(/\s+/).filter(Boolean);
+      const parts = normalizeName(name).split(' ').filter(Boolean);
       if (!parts.length) return '??';
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
       return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getRoleLabel(role) {
+      if (role === 'admin') return 'Админ';
+      if (role === 'teacher') return 'Преподаватель';
+      return 'Ученик';
     }
 
     function getRoleBadgeHtml(role) {
@@ -735,11 +759,65 @@
       return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-violet-500/15 text-violet-400 border border-violet-500/25">Ученик</span>`;
     }
 
+    // Support both 'blocked' (canonical) and legacy 'banned' statuses
+    function isBlockedStatus(status) {
+      return status === 'blocked' || status === 'banned';
+    }
+
     function isAdmin() { return state.currentUser?.role === 'admin'; }
+    function isTeacher() { return state.currentUser?.role === 'teacher'; }
+
     function canWrite() {
       if (!state.currentUser) return false;
       if (isAdmin()) return true;
       return state.currentUser.status === 'active';
+    }
+
+    function isOwn(authorName) {
+      return nameKey(authorName) === nameKey(state.currentUser?.full_name || '');
+    }
+
+    // Granular editing permissions per role & lock state
+    function canEditSubject(subject) {
+      if (isAdmin()) return true;
+      if (!canWrite() || subject.is_locked) return false;
+      if (isTeacher()) return true;
+      return isOwn(subject.author_name);
+    }
+
+    function canEditTopic(topic, subject) {
+      if (isAdmin()) return true;
+      if (!canWrite() || subject?.is_locked || topic.is_locked) return false;
+      if (isTeacher()) return true;
+      return isOwn(topic.author_name);
+    }
+
+    function canEditPost(post, topic, subject) {
+      if (isAdmin()) return true;
+      if (!canWrite() || subject?.is_locked || topic?.is_locked || post.is_locked) return false;
+      return isOwn(post.author_name);
+    }
+
+    function canEditAnnouncement(ann) {
+      if (isAdmin()) return true;
+      if (!canWrite()) return false;
+      return isOwn(ann.author_name);
+    }
+
+    function canEditQuestion(q) {
+      if (isAdmin()) return true;
+      if (!canWrite()) return false;
+      return isOwn(q.author_name);
+    }
+
+    function canEditAnswer(ans) {
+      if (isAdmin()) return true;
+      if (!canWrite()) return false;
+      return isOwn(ans.author_name);
+    }
+
+    function formatErr(err, fallback = 'Произошла ошибка') {
+      return err?.message ? `${fallback}: ${err.message}` : fallback;
     }
 
     function showToast(message, type = 'info') {
@@ -761,7 +839,7 @@
         el.style.transform = 'translateY(8px)';
         el.style.transition = 'all 0.25s ease';
         setTimeout(() => el.remove(), 260);
-      }, 3400);
+      }, 3600);
     }
 
     function openModal(html, maxWidth = 'max-w-lg') {
@@ -799,25 +877,95 @@
       document.getElementById('lightbox').classList.remove('hidden');
     }
 
-    /* CRITICAL STORAGE RULE: ASCII-only path, keep original filename in metadata */
+    /* ---------------------------------------------------------
+       FILE COMPRESSION & SUPABASE STORAGE UPLOAD (WITH FALLBACK)
+       --------------------------------------------------------- */
+    function compressImageToBlob(file, maxDim = 1600, quality = 0.82) {
+      return new Promise((resolve) => {
+        if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') {
+          return resolve(null);
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => {
+            if (!blob) return resolve(null);
+            resolve({ blob, dataUrl: canvas.toDataURL('image/jpeg', Math.min(quality, 0.72)) });
+          }, 'image/jpeg', quality);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        };
+        img.src = url;
+      });
+    }
+
     async function uploadFileToStorage(file) {
-      const rawExt = (file.name || '').split('.').pop().toLowerCase();
-      const safeExt = /^[a-z0-9]{1,8}$/.test(rawExt) ? rawExt : (file.type.startsWith('image/') ? 'png' : 'bin');
+      let fileToUpload = file;
+      let fallbackDataUrl = null;
+
+      // Auto-compress screenshots and heavy photos
+      if ((file.type || '').startsWith('image/')) {
+        const compressed = await compressImageToBlob(file, 1600, 0.82);
+        if (compressed) {
+          fallbackDataUrl = compressed.dataUrl;
+          if (compressed.blob.size < file.size) {
+            fileToUpload = new File([compressed.blob], file.name || 'screenshot.jpg', { type: 'image/jpeg' });
+          }
+        }
+      }
+
+      const rawExt = (fileToUpload.name || '').split('.').pop().toLowerCase();
+      const safeExt = /^[a-z0-9]{1,8}$/.test(rawExt) ? rawExt : (fileToUpload.type.startsWith('image/') ? 'jpg' : 'bin');
       const storagePath = `uploads/${Date.now()}_${Math.random().toString(36).slice(2, 9)}.${safeExt}`;
 
-      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(storagePath, file, {
+      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(storagePath, fileToUpload, {
         cacheControl: '3600',
         upsert: false,
-        contentType: file.type || 'application/octet-stream'
+        contentType: fileToUpload.type || 'application/octet-stream'
       });
-      if (error) throw error;
+
+      if (error) {
+        // Fallback: store compressed image inline if Storage bucket fails
+        if ((file.type || '').startsWith('image/')) {
+          let backupUrl = fallbackDataUrl;
+          if (!backupUrl) {
+            const smaller = await compressImageToBlob(file, 1000, 0.7);
+            backupUrl = smaller?.dataUrl;
+          }
+          if (backupUrl) {
+            showToast(`Storage недоступен (${error.message}), фото сохранено в резервном формате`, 'warning');
+            return {
+              name: file.name || `Скриншот.${safeExt}`,
+              url: backupUrl,
+              type: 'image/jpeg',
+              size: fileToUpload.size || 0,
+              storagePath: null
+            };
+          }
+        }
+        throw error;
+      }
 
       const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(storagePath);
       return {
-        name: file.name || `Скриншот.${safeExt}`,
+        name: file.name || `Файл.${safeExt}`,
         url: data.publicUrl,
-        type: file.type || 'application/octet-stream',
-        size: file.size || 0,
+        type: fileToUpload.type || 'application/octet-stream',
+        size: fileToUpload.size || 0,
         storagePath
       };
     }
@@ -864,6 +1012,16 @@
        --------------------------------------------------------- */
     const TABLES = ['portal_users', 'announcements', 'subjects', 'topics', 'posts', 'questions', 'answers', 'board_items'];
 
+    async function fetchKnownProfiles() {
+      try {
+        const { data, error } = await sb.from('portal_users').select('*').order('created_at', { ascending: true });
+        if (error) throw error;
+        state.knownProfiles = data || [];
+      } catch (err) {
+        console.warn('Profiles preload warning:', err);
+      }
+    }
+
     async function loadAllData() {
       state.isLoading = true;
       try {
@@ -874,9 +1032,10 @@
           if (results[i].error) throw results[i].error;
           state[t] = results[i].data || [];
         });
+        state.knownProfiles = [...state.portal_users];
       } catch (err) {
         console.error('Load error:', err);
-        showToast('Ошибка загрузки данных из Supabase', 'error');
+        showToast(formatErr(err, 'Ошибка загрузки данных'), 'error');
       } finally {
         state.isLoading = false;
         syncCurrentUserStatus();
@@ -887,7 +1046,7 @@
     let realtimeChannel = null;
     function subscribeRealtime() {
       if (realtimeChannel) sb.removeChannel(realtimeChannel);
-      realtimeChannel = sb.channel('portal-02imo8581-realtime');
+      realtimeChannel = sb.channel('portal-realtime');
 
       TABLES.forEach(table => {
         realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table }, (payload) => {
@@ -902,7 +1061,10 @@
             state[table] = list.filter(item => item.id !== payload.old.id);
           }
 
-          if (table === 'portal_users') syncCurrentUserStatus();
+          if (table === 'portal_users') {
+            state.knownProfiles = [...state.portal_users];
+            syncCurrentUserStatus();
+          }
           renderAfterTableChange(table);
         });
       });
@@ -934,45 +1096,84 @@
       if (state.activeTab === 'members') renderMembers();
     }
 
+    function updateSidebarUserCard() {
+      if (!state.currentUser) return;
+      document.getElementById('user-avatar').textContent = getInitials(state.currentUser.full_name);
+      document.getElementById('user-fullname').textContent = state.currentUser.full_name;
+      document.getElementById('user-role-badge').innerHTML = getRoleBadgeHtml(state.currentUser.role);
+      document.getElementById('wb-btn-clear').classList.toggle('hidden', !isAdmin());
+      document.getElementById('wb-admin-divider').classList.toggle('hidden', !isAdmin());
+    }
+
     function syncCurrentUserStatus() {
       if (!state.currentUser) return;
       const fresh = state.portal_users.find(u => u.id === state.currentUser.id);
-      if (fresh) {
-        state.currentUser.status = fresh.status;
-        localStorage.setItem('portal_session', JSON.stringify(state.currentUser));
+      if (!fresh) {
+        // Profile was deleted by admin
+        logout('Ваш профиль был удалён администратором.');
+        return;
       }
-      const bannedEl = document.getElementById('banned-overlay');
+
+      const changed =
+        fresh.status !== state.currentUser.status ||
+        fresh.role !== state.currentUser.role ||
+        fresh.full_name !== state.currentUser.full_name;
+
+      state.currentUser = {
+        id: fresh.id,
+        full_name: fresh.full_name,
+        role: fresh.role,
+        status: fresh.status
+      };
+      localStorage.setItem('portal_user_id', fresh.id);
+
+      if (!isAdmin() && isBlockedStatus(fresh.status)) {
+        logout('Ваш аккаунт ограничен администратором.');
+        return;
+      }
+
       const readonlyEl = document.getElementById('readonly-banner');
-
-      if (!isAdmin() && state.currentUser.status === 'banned') {
-        bannedEl.classList.remove('hidden');
-      } else {
-        bannedEl.classList.add('hidden');
-      }
-
-      if (!isAdmin() && state.currentUser.status === 'readonly') {
+      if (!isAdmin() && fresh.status === 'readonly') {
         readonlyEl.classList.remove('hidden');
       } else {
         readonlyEl.classList.add('hidden');
       }
+
+      if (changed) {
+        updateSidebarUserCard();
+        renderAllActiveViews();
+      }
     }
 
     /* ---------------------------------------------------------
-       5. AUTHENTICATION & ONBOARDING FLOW
+       5. NEW AUTH SYSTEM (LOGIN BY NAME/NICK WITHOUT DUPLICATES)
        --------------------------------------------------------- */
-    let authMode = 'standard';
+    let authMode = 'login'; // 'login' | 'register' | 'admin'
     let selectedRole = 'student';
 
-    document.getElementById('btn-start').onclick = () => {
+    const inputFullname = document.getElementById('input-fullname');
+    const inputKey = document.getElementById('input-key');
+    const suggestionsBox = document.getElementById('login-suggestions');
+    const matchHintBox = document.getElementById('login-match-hint');
+
+    document.getElementById('btn-start').onclick = async () => {
       document.getElementById('welcome-step').classList.add('hidden');
       document.getElementById('login-step').classList.remove('hidden');
-      document.getElementById('input-fullname').focus();
+      setAuthMode('login');
+      inputFullname.focus();
+      await fetchKnownProfiles();
+      updateLiveNameHints();
     };
 
     document.getElementById('btn-back-welcome').onclick = () => {
       document.getElementById('login-step').classList.add('hidden');
       document.getElementById('welcome-step').classList.remove('hidden');
     };
+
+    document.getElementById('tab-auth-login').onclick = () => setAuthMode('login');
+    document.getElementById('tab-auth-register').onclick = () => setAuthMode('register');
+    document.getElementById('btn-switch-admin').onclick = () => setAuthMode('admin');
+    document.getElementById('btn-back-standard').onclick = () => setAuthMode('login');
 
     document.querySelectorAll('.role-btn').forEach(btn => {
       btn.onclick = () => {
@@ -986,90 +1187,293 @@
       };
     });
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      const isAdm = mode === 'admin';
-      document.getElementById('login-header-standard').classList.toggle('hidden', isAdm);
-      document.getElementById('login-header-admin').classList.toggle('hidden', !isAdm);
-      document.getElementById('role-switcher-wrap').classList.toggle('hidden', isAdm);
-      document.getElementById('admin-switch-wrap').classList.toggle('hidden', isAdm);
-      document.getElementById('label-key').textContent = isAdm ? 'Ключ доступа админа' : 'Ключ доступа';
-      document.getElementById('input-key').value = '';
+    function clearLoginError() {
       document.getElementById('login-error').classList.add('hidden');
-      lucide.createIcons();
+      document.getElementById('login-error-action').classList.add('hidden');
+      document.getElementById('login-error-action').innerHTML = '';
     }
 
-    document.getElementById('btn-switch-admin').onclick = () => setAuthMode('admin');
-    document.getElementById('btn-back-standard').onclick = () => setAuthMode('standard');
-
-    function showLoginError(msg) {
+    function showLoginError(msg, type = 'error', actionHtml = null) {
       const box = document.getElementById('login-error');
+      const act = document.getElementById('login-error-action');
+      const colorCls = type === 'warning'
+        ? 'text-amber-300 bg-amber-500/10 border border-amber-500/25'
+        : 'text-rose-400 bg-rose-500/10 border border-rose-500/25';
+
+      box.className = `text-xs rounded-xl px-3.5 py-2.5 space-y-2 ${colorCls}`;
       document.getElementById('login-error-text').textContent = msg;
+
+      if (actionHtml) {
+        act.innerHTML = actionHtml;
+        act.classList.remove('hidden');
+      } else {
+        act.innerHTML = '';
+        act.classList.add('hidden');
+      }
+
       box.classList.remove('hidden', 'animate-shake');
       void box.offsetWidth;
       box.classList.add('animate-shake');
+      lucide.createIcons({ root: box });
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isAdm = mode === 'admin';
+      const isReg = mode === 'register';
+
+      document.getElementById('login-header-standard').classList.toggle('hidden', isAdm);
+      document.getElementById('login-header-admin').classList.toggle('hidden', !isAdm);
+      document.getElementById('role-switcher-wrap').classList.toggle('hidden', !isReg);
+      document.getElementById('admin-switch-wrap').classList.toggle('hidden', isAdm);
+
+      const tLogin = document.getElementById('tab-auth-login');
+      const tReg = document.getElementById('tab-auth-register');
+      tLogin.className = mode === 'login'
+        ? 'py-2 px-2 rounded-lg text-xs font-semibold transition bg-violet-500/20 text-violet-400 border border-violet-500/30 cursor-pointer'
+        : 'py-2 px-2 rounded-lg text-xs font-medium transition text-secondary hover:text-primary border border-transparent cursor-pointer';
+      tReg.className = mode === 'register'
+        ? 'py-2 px-2 rounded-lg text-xs font-semibold transition bg-violet-500/20 text-violet-400 border border-violet-500/30 cursor-pointer'
+        : 'py-2 px-2 rounded-lg text-xs font-medium transition text-secondary hover:text-primary border border-transparent cursor-pointer';
+
+      document.getElementById('label-fullname').textContent = isReg ? 'ФИО или ник' : 'Ваше ФИО или ник';
+      document.getElementById('label-key').textContent = isAdm ? 'Ключ доступа админа' : 'Ключ доступа';
+      document.getElementById('btn-login-label').textContent = isReg
+        ? 'Создать профиль и войти'
+        : (isAdm ? 'Войти как админ' : 'Войти на портал');
+
+      if (isAdm) inputKey.value = '';
+      clearLoginError();
+      suggestionsBox.classList.add('hidden');
+      updateLiveNameHints();
+      lucide.createIcons();
+    }
+
+    function findProfileByName(profiles, rawName) {
+      const target = nameKey(rawName);
+      if (!target) return null;
+      return profiles.find(u => nameKey(u.full_name) === target) || null;
+    }
+
+    function updateLiveNameHints(showDropdown = false) {
+      const raw = inputFullname.value;
+      const clean = normalizeName(raw);
+      const q = nameKey(raw);
+
+      if (!clean) {
+        matchHintBox.classList.add('hidden');
+        suggestionsBox.classList.add('hidden');
+        return;
+      }
+
+      const exact = findProfileByName(state.knownProfiles, clean);
+
+      // Show dropdown suggestions in login & admin modes
+      if (showDropdown && (authMode === 'login' || authMode === 'admin')) {
+        const matches = state.knownProfiles
+          .filter(u => nameKey(u.full_name).includes(q) && (!exact || u.id !== exact.id))
+          .slice(0, 6);
+
+        if (matches.length) {
+          suggestionsBox.innerHTML = matches.map(u => `
+            <button type="button" data-pick-name="${escapeHtml(u.full_name)}" class="w-full px-3.5 py-2.5 text-left text-xs hover:bg-violet-500/15 flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="font-medium text-primary truncate">${escapeHtml(u.full_name)}</span>
+              ${getRoleBadgeHtml(u.role)}
+            </button>
+          `).join('');
+          suggestionsBox.classList.remove('hidden');
+          suggestionsBox.querySelectorAll('[data-pick-name]').forEach(btn => {
+            btn.onmousedown = (ev) => {
+              ev.preventDefault();
+              inputFullname.value = btn.dataset.pickName;
+              suggestionsBox.classList.add('hidden');
+              updateLiveNameHints(false);
+              inputKey.focus();
+            };
+          });
+        } else {
+          suggestionsBox.classList.add('hidden');
+        }
+      } else {
+        suggestionsBox.classList.add('hidden');
+      }
+
+      // Live hint bar below input
+      if (authMode === 'login') {
+        if (exact) {
+          matchHintBox.className = 'mt-2 text-xs rounded-xl px-3 py-2 bg-emerald-500/12 border border-emerald-500/30 text-emerald-400';
+          matchHintBox.innerHTML = `✓ Профиль найден: <strong>${escapeHtml(exact.full_name)}</strong> (${getRoleLabel(exact.role)}) — вход в ваш существующий аккаунт`;
+        } else {
+          matchHintBox.className = 'mt-2 text-xs rounded-xl px-3 py-2 bg-elevated border border-subtle text-secondary';
+          matchHintBox.innerHTML = `Профиль с таким ФИО не найден — переключитесь на <button type="button" id="hint-go-reg" class="text-violet-400 hover:underline font-medium cursor-pointer">«Новый профиль»</button>, чтобы зарегистрироваться`;
+          const goReg = matchHintBox.querySelector('#hint-go-reg');
+          if (goReg) goReg.onclick = () => setAuthMode('register');
+        }
+        matchHintBox.classList.remove('hidden');
+      } else if (authMode === 'register') {
+        if (exact) {
+          matchHintBox.className = 'mt-2 text-xs rounded-xl px-3 py-2 bg-amber-500/12 border border-amber-500/30 text-amber-300';
+          matchHintBox.innerHTML = `Профиль <strong>«${escapeHtml(exact.full_name)}»</strong> уже занят (${getRoleLabel(exact.role)}). Войдите в него во вкладке «Войти по ФИО / нику».`;
+          matchHintBox.classList.remove('hidden');
+        } else {
+          matchHintBox.className = 'mt-2 text-xs rounded-xl px-3 py-2 bg-emerald-500/10 border border-emerald-500/25 text-emerald-400';
+          matchHintBox.innerHTML = `✓ Имя свободно — будет создан новый профиль`;
+          matchHintBox.classList.remove('hidden');
+        }
+      } else if (authMode === 'admin') {
+        if (exact) {
+          matchHintBox.className = 'mt-2 text-xs rounded-xl px-3 py-2 bg-emerald-500/12 border border-emerald-500/30 text-emerald-400';
+          matchHintBox.innerHTML = `✓ Профиль найден: <strong>${escapeHtml(exact.full_name)}</strong> (${getRoleLabel(exact.role)}) — вход с правами администратора без создания дубля`;
+          matchHintBox.classList.remove('hidden');
+        } else {
+          matchHintBox.classList.add('hidden');
+        }
+      }
+    }
+
+    inputFullname.addEventListener('input', () => {
+      clearLoginError();
+      updateLiveNameHints(true);
+    });
+    inputFullname.addEventListener('focus', () => updateLiveNameHints(true));
+    inputFullname.addEventListener('blur', () => setTimeout(() => suggestionsBox.classList.add('hidden'), 150));
+
+    async function completeSignIn(userRecord) {
+      state.currentUser = {
+        id: userRecord.id,
+        full_name: userRecord.full_name,
+        role: userRecord.role,
+        status: userRecord.status
+      };
+      localStorage.setItem('portal_user_id', userRecord.id);
+      await enterApp();
+      showToast(`Добро пожаловать, ${userRecord.full_name}!`, 'success');
     }
 
     document.getElementById('login-form').onsubmit = async (e) => {
       e.preventDefault();
-      const fullName = document.getElementById('input-fullname').value.trim();
-      const key = document.getElementById('input-key').value.trim();
+      clearLoginError();
+
+      const cleanName = normalizeName(inputFullname.value);
+      const key = inputKey.value.trim();
       const submitBtn = document.getElementById('btn-login-submit');
 
-      if (fullName.length < 2) return showLoginError('Введите корректное ФИО.');
-      const expectedKey = authMode === 'admin' ? ACCESS_KEY_ADMIN : ACCESS_KEY_USER;
-      if (key !== expectedKey) {
-        return showLoginError(authMode === 'admin' ? 'Неверный ключ администратора.' : 'Неверный ключ доступа к сайту.');
+      if (cleanName.length < 2) {
+        return showLoginError('Введите корректное ФИО или ник (минимум 2 символа).');
       }
 
-      const role = authMode === 'admin' ? 'admin' : selectedRole;
+      const expectedKey = authMode === 'admin' ? ACCESS_KEY_ADMIN : ACCESS_KEY_USER;
+      if (key !== expectedKey) {
+        return showLoginError(authMode === 'admin' ? 'Неверный ключ доступа администратора.' : 'Неверный ключ доступа к сайту.');
+      }
+
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Вход...</span>`;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Проверка...</span>`;
       lucide.createIcons({ root: submitBtn });
 
       try {
-        // Check existing user by full_name & role
-        const { data: existingList, error: fetchErr } = await sb
+        // Always fetch fresh users list from Supabase to prevent race duplicates
+        const { data: allUsers, error: fetchErr } = await sb
           .from('portal_users')
           .select('*')
-          .eq('full_name', fullName)
-          .eq('role', role)
-          .limit(1);
+          .order('created_at', { ascending: true });
 
         if (fetchErr) throw fetchErr;
+        state.knownProfiles = allUsers || [];
 
-        let userRecord = existingList && existingList[0];
+        const existing = findProfileByName(state.knownProfiles, cleanName);
 
-        if (userRecord) {
-          if (userRecord.status === 'banned' && userRecord.role !== 'admin') {
-            showLoginError('Доступ для этого аккаунта ограничен администратором.');
+        if (authMode === 'login') {
+          if (!existing) {
+            showLoginError(
+              `Профиль «${cleanName}» не найден в списке участников.`,
+              'error',
+              `<button type="button" id="err-btn-to-reg" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-semibold text-violet-300 border-violet-500/40 hover:bg-violet-500/15 cursor-pointer">Перейти к регистрации →</button>`
+            );
+            const btnToReg = document.getElementById('err-btn-to-reg');
+            if (btnToReg) btnToReg.onclick = () => {
+              setAuthMode('register');
+              inputFullname.value = cleanName;
+              updateLiveNameHints(false);
+            };
             return;
           }
-        } else {
-          const { data: inserted, error: insErr } = await sb
-            .from('portal_users')
-            .insert({ full_name: fullName, role, status: 'active' })
-            .select()
-            .single();
-          if (insErr) throw insErr;
-          userRecord = inserted;
+
+          if (isBlockedStatus(existing.status) && existing.role !== 'admin') {
+            return showLoginError('Ваш аккаунт ограничен администратором.');
+          }
+
+          await completeSignIn(existing);
+          return;
         }
 
-        state.currentUser = {
-          id: userRecord.id,
-          full_name: userRecord.full_name,
-          role: userRecord.role,
-          status: userRecord.status
-        };
-        localStorage.setItem('portal_session', JSON.stringify(state.currentUser));
-        await enterApp();
-        showToast(`Добро пожаловать, ${userRecord.full_name}!`, 'success');
+        if (authMode === 'register') {
+          // Strict duplicate prevention
+          if (existing) {
+            showLoginError(
+              `Профиль «${existing.full_name}» уже существует (роль: ${getRoleLabel(existing.role)}). Войдите в него вместо создания дубля.`,
+              'warning',
+              `<button type="button" id="err-btn-login-existing" class="btn-accent px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Войти в существующий профиль</button>`
+            );
+            const btnExist = document.getElementById('err-btn-login-existing');
+            if (btnExist) {
+              btnExist.onclick = async () => {
+                if (isBlockedStatus(existing.status) && existing.role !== 'admin') {
+                  showLoginError('Ваш аккаунт ограничен администратором.');
+                  return;
+                }
+                await completeSignIn(existing);
+              };
+            }
+            return;
+          }
+
+          // Create unique new profile
+          const { data: created, error: insErr } = await sb
+            .from('portal_users')
+            .insert({ full_name: cleanName, role: selectedRole, status: 'active' })
+            .select()
+            .single();
+
+          if (insErr) throw insErr;
+          await completeSignIn(created);
+          return;
+        }
+
+        if (authMode === 'admin') {
+          if (existing) {
+            let userRec = existing;
+            // Upgrade existing user to admin without creating a duplicate
+            if (existing.role !== 'admin' || existing.status !== 'active') {
+              const { data: updated, error: updErr } = await sb
+                .from('portal_users')
+                .update({ role: 'admin', status: 'active' })
+                .eq('id', existing.id)
+                .select()
+                .single();
+              if (updErr) throw updErr;
+              userRec = updated;
+            }
+            await completeSignIn(userRec);
+          } else {
+            const { data: createdAdmin, error: insErr } = await sb
+              .from('portal_users')
+              .insert({ full_name: cleanName, role: 'admin', status: 'active' })
+              .select()
+              .single();
+            if (insErr) throw insErr;
+            await completeSignIn(createdAdmin);
+          }
+        }
       } catch (err) {
-        console.error('Login error:', err);
-        showLoginError('Ошибка подключения к базе данных. Попробуйте ещё раз.');
+        console.error('Auth error:', err);
+        showLoginError(formatErr(err, 'Ошибка подключения к базе данных'));
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Войти на портал</span>`;
+        const label = authMode === 'register'
+          ? 'Создать профиль и войти'
+          : (authMode === 'admin' ? 'Войти как админ' : 'Войти на портал');
+        submitBtn.innerHTML = `<span id="btn-login-label">${label}</span>`;
       }
     };
 
@@ -1077,33 +1481,31 @@
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
-      document.getElementById('user-avatar').textContent = getInitials(state.currentUser.full_name);
-      document.getElementById('user-fullname').textContent = state.currentUser.full_name;
-      document.getElementById('user-role-badge').innerHTML = getRoleBadgeHtml(state.currentUser.role);
-
-      document.getElementById('wb-btn-clear').classList.toggle('hidden', !isAdmin());
-      document.getElementById('wb-admin-divider').classList.toggle('hidden', !isAdmin());
-
+      updateSidebarUserCard();
       await loadAllData();
       subscribeRealtime();
-      switchTab('catalog');
+      if (state.currentUser) switchTab('catalog');
     }
 
-    function logout() {
-      localStorage.removeItem('portal_session');
+    function logout(reasonMessage = null) {
+      localStorage.removeItem('portal_user_id');
+      localStorage.removeItem('portal_session'); // cleanup legacy key if any
       state.currentUser = null;
       if (realtimeChannel) sb.removeChannel(realtimeChannel);
       document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('banned-overlay').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('welcome-step').classList.add('hidden');
       document.getElementById('login-step').classList.remove('hidden');
-      document.getElementById('input-key').value = '';
-      setAuthMode('standard');
+      inputKey.value = '';
+      setAuthMode('login');
+      fetchKnownProfiles().then(() => updateLiveNameHints(false));
+      if (reasonMessage) {
+        showLoginError(reasonMessage);
+        showToast(reasonMessage, 'error');
+      }
     }
 
-    document.getElementById('btn-logout').onclick = logout;
-    document.getElementById('btn-banned-logout').onclick = logout;
+    document.getElementById('btn-logout').onclick = () => logout();
 
     /* ---------------------------------------------------------
        6. NAVIGATION & SIDEBAR
@@ -1189,7 +1591,7 @@
     }
 
     /* ---------------------------------------------------------
-       7. TAB 1: КАТАЛОГ ПРЕДМЕТОВ
+       7. TAB 1: КАТАЛОГ ПРЕДМЕТОВ (С РЕДАКТИРОВАНИЕМ ✏️)
        --------------------------------------------------------- */
     function renderCatalog() {
       const container = document.getElementById('tab-catalog');
@@ -1251,7 +1653,7 @@
                   <div class="p-6 text-center text-xs text-muted">Объявлений пока нет.</div>
                 ` : announcements.map(a => `
                   <div class="p-4 sm:px-5 flex items-start justify-between gap-4 hover:bg-elevated/25 transition">
-                    <div class="min-w-0">
+                    <div class="min-w-0 flex-1">
                       <div class="flex flex-wrap items-center gap-2 mb-1">
                         <span class="text-sm font-semibold text-primary">${escapeHtml(a.title)}</span>
                         ${getRoleBadgeHtml(a.author_role)}
@@ -1259,11 +1661,18 @@
                       <p class="text-xs text-secondary leading-relaxed whitespace-pre-line">${linkifyText(a.content)}</p>
                       <div class="text-[11px] text-muted mt-2">${escapeHtml(a.author_name)} • ${formatDate(a.created_at)}</div>
                     </div>
-                    ${isAdmin() ? `
-                      <button data-del-ann="${a.id}" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0 cursor-pointer" title="Удалить">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                      </button>
-                    ` : ''}
+                    <div class="flex items-center gap-1 shrink-0">
+                      ${canEditAnnouncement(a) ? `
+                        <button data-edit-ann="${a.id}" title="Редактировать" class="p-1.5 rounded-lg text-muted hover:text-violet-400 hover:bg-violet-500/10 transition cursor-pointer">
+                          ${PENCIL_SVG}
+                        </button>
+                      ` : ''}
+                      ${(isAdmin() || canEditAnnouncement(a)) ? `
+                        <button data-del-ann="${a.id}" title="Удалить" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      ` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -1292,12 +1701,19 @@
                           <div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center shrink-0">
                             <i data-lucide="book-marked" class="w-5 h-5"></i>
                           </div>
-                          ${sub.is_locked ? `
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-400 border border-amber-500/25">
-                              <i data-lucide="lock" class="w-3 h-3"></i>
-                              Закрыт
-                            </span>
-                          ` : ''}
+                          <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                            ${sub.is_locked ? `
+                              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-400 border border-amber-500/25">
+                                <i data-lucide="lock" class="w-3 h-3"></i>
+                                Закрыт
+                              </span>
+                            ` : ''}
+                            ${canEditSubject(sub) ? `
+                              <button data-edit-subject="${sub.id}" title="Редактировать" class="p-1.5 rounded-lg text-muted hover:text-violet-400 hover:bg-violet-500/10 transition cursor-pointer">
+                                ${PENCIL_SVG}
+                              </button>
+                            ` : ''}
+                          </div>
                         </div>
                         <h4 class="text-base font-bold text-primary leading-snug mb-1.5">${escapeHtml(sub.title)}</h4>
                         <p class="text-xs text-secondary line-clamp-2">${escapeHtml(sub.description || 'Учебные материалы и темы по предмету')}</p>
@@ -1332,16 +1748,33 @@
         };
       });
 
+      container.querySelectorAll('[data-edit-subject]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const sub = state.subjects.find(s => s.id === btn.dataset.editSubject);
+          if (sub) openEditSubjectModal(sub);
+        };
+      });
+
+      container.querySelectorAll('[data-edit-ann]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const ann = state.announcements.find(a => a.id === btn.dataset.editAnn);
+          if (ann) openEditAnnouncementModal(ann);
+        };
+      });
+
       container.querySelectorAll('[data-del-ann]').forEach(btn => {
         btn.onclick = (e) => {
           e.stopPropagation();
           showConfirmModal('Удалить объявление?', 'Это действие нельзя отменить.', async () => {
             const { error } = await sb.from('announcements').delete().eq('id', btn.dataset.delAnn);
-            if (error) showToast('Ошибка удаления', 'error');
+            if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
             else showToast('Объявление удалено', 'info');
           });
         };
       });
+
       lucide.createIcons({ root: container });
     }
 
@@ -1381,8 +1814,14 @@
                 </div>
               </div>
 
-              ${isAdmin() ? `
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                ${canEditSubject(subject) ? `
+                  <button id="btn-edit-subject" title="Редактировать" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium text-secondary hover:text-violet-400 inline-flex items-center gap-1.5 cursor-pointer">
+                    ${PENCIL_SVG}
+                    <span>Редактировать</span>
+                  </button>
+                ` : ''}
+                ${isAdmin() ? `
                   <button id="btn-toggle-subject-lock" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${subject.is_locked ? 'text-emerald-400' : 'text-amber-400'}">
                     <i data-lucide="${subject.is_locked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
                     ${subject.is_locked ? 'Открыть доступ' : 'Закрыть доступ'}
@@ -1391,8 +1830,8 @@
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     Удалить предмет
                   </button>
-                </div>
-              ` : ''}
+                ` : ''}
+              </div>
             </div>
           </div>
 
@@ -1439,11 +1878,16 @@
                           <span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full bg-surface border border-subtle text-muted shrink-0">${topicPosts.length}</span>
                           ${topic.is_locked ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25 shrink-0">Закрыта</span>` : ''}
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                        <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
                           ${canWrite() && !topicLockedForMe ? `
-                            <button data-add-post="${topic.id}" class="btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-violet-400 inline-flex items-center gap-1 cursor-pointer">
+                            <button data-add-post="${topic.id}" class="btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-violet-400 inline-flex items-center gap-1 cursor-pointer mr-0.5">
                               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                               <span class="hidden sm:inline">Запись</span>
+                            </button>
+                          ` : ''}
+                          ${canEditTopic(topic, subject) ? `
+                            <button data-edit-topic="${topic.id}" title="Редактировать" class="p-1.5 rounded-lg text-muted hover:text-violet-400 hover:bg-violet-500/10 transition cursor-pointer">
+                              ${PENCIL_SVG}
                             </button>
                           ` : ''}
                           ${isAdmin() ? `
@@ -1468,7 +1912,7 @@
                             <div class="divide-y divide-white/5">
                               ${topicPosts.length === 0 ? `
                                 <div class="p-6 text-center text-xs text-muted">В этой теме пока нет записей.</div>
-                              ` : topicPosts.map(post => renderPostRow(post)).join('')}
+                              ` : topicPosts.map(post => renderPostRow(post, topic, subject)).join('')}
                             </div>
                             ${canWrite() ? `
                               <div class="p-3.5 bg-elevated/30 border-t border-subtle flex justify-end">
@@ -1496,11 +1940,14 @@
         renderCatalog();
       };
 
+      const btnEditSub = document.getElementById('btn-edit-subject');
+      if (btnEditSub) btnEditSub.onclick = () => openEditSubjectModal(subject);
+
       const btnLock = document.getElementById('btn-toggle-subject-lock');
       if (btnLock) {
         btnLock.onclick = async () => {
           const { error } = await sb.from('subjects').update({ is_locked: !subject.is_locked }).eq('id', subject.id);
-          if (error) showToast('Ошибка обновления', 'error');
+          if (error) showToast(formatErr(error, 'Ошибка обновления'), 'error');
           else showToast(subject.is_locked ? 'Доступ к предмету открыт' : 'Доступ к предмету закрыт', 'info');
         };
       }
@@ -1509,8 +1956,13 @@
       if (btnDelSub) {
         btnDelSub.onclick = () => {
           showConfirmModal('Удалить предмет?', `Предмет «${subject.title}» и все его темы будут удалены.`, async () => {
+            const subTopicIds = new Set(state.topics.filter(t => t.subject_id === subject.id).map(t => t.id));
+            const paths = state.posts
+              .filter(p => subTopicIds.has(p.topic_id))
+              .flatMap(p => (p.attachments || []).map(a => a.storagePath));
+            await deleteStoragePaths(paths);
             const { error } = await sb.from('subjects').delete().eq('id', subject.id);
-            if (error) showToast('Ошибка удаления', 'error');
+            if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
             else {
               state.selectedSubjectId = null;
               showToast('Предмет удалён', 'info');
@@ -1532,23 +1984,42 @@
       });
 
       container.querySelectorAll('[data-add-post]').forEach(btn => {
-        btn.onclick = () => openCreatePostModal(btn.dataset.addPost);
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          openPostEditorModal({ mode: 'create', topicId: btn.dataset.addPost });
+        };
+      });
+
+      container.querySelectorAll('[data-edit-topic]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const t = state.topics.find(x => x.id === btn.dataset.editTopic);
+          if (t) openEditTopicModal(t);
+        };
       });
 
       container.querySelectorAll('[data-lock-topic]').forEach(btn => {
-        btn.onclick = async () => {
+        btn.onclick = async (e) => {
+          e.stopPropagation();
           const t = state.topics.find(x => x.id === btn.dataset.lockTopic);
           if (!t) return;
-          await sb.from('topics').update({ is_locked: !t.is_locked }).eq('id', t.id);
-          showToast(t.is_locked ? 'Тема открыта' : 'Тема закрыта', 'info');
+          const { error } = await sb.from('topics').update({ is_locked: !t.is_locked }).eq('id', t.id);
+          if (error) showToast(formatErr(error, 'Ошибка обновления'), 'error');
+          else showToast(t.is_locked ? 'Тема открыта' : 'Тема закрыта', 'info');
         };
       });
 
       container.querySelectorAll('[data-del-topic]').forEach(btn => {
-        btn.onclick = () => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
           showConfirmModal('Удалить тему?', 'Тема и все записи внутри будут удалены.', async () => {
-            await sb.from('topics').delete().eq('id', btn.dataset.delTopic);
-            showToast('Тема удалена', 'info');
+            const paths = state.posts
+              .filter(p => p.topic_id === btn.dataset.delTopic)
+              .flatMap(p => (p.attachments || []).map(a => a.storagePath));
+            await deleteStoragePaths(paths);
+            const { error } = await sb.from('topics').delete().eq('id', btn.dataset.delTopic);
+            if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
+            else showToast('Тема удалена', 'info');
           });
         };
       });
@@ -1556,7 +2027,17 @@
       container.querySelectorAll('[data-open-post]').forEach(row => {
         row.onclick = () => {
           const post = state.posts.find(p => p.id === row.dataset.openPost);
-          if (post) openPostDetailModal(post);
+          if (!post) return;
+          const topic = state.topics.find(t => t.id === post.topic_id);
+          openPostDetailModal(post, topic, subject);
+        };
+      });
+
+      container.querySelectorAll('[data-edit-post]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const post = state.posts.find(p => p.id === btn.dataset.editPost);
+          if (post) openPostEditorModal({ mode: 'edit', post });
         };
       });
 
@@ -1565,8 +2046,9 @@
           e.stopPropagation();
           const p = state.posts.find(x => x.id === btn.dataset.lockPost);
           if (!p) return;
-          await sb.from('posts').update({ is_locked: !p.is_locked }).eq('id', p.id);
-          showToast(p.is_locked ? 'Запись открыта' : 'Запись скрыта от участников', 'info');
+          const { error } = await sb.from('posts').update({ is_locked: !p.is_locked }).eq('id', p.id);
+          if (error) showToast(formatErr(error, 'Ошибка обновления'), 'error');
+          else showToast(p.is_locked ? 'Запись открыта' : 'Запись скрыта от участников', 'info');
         };
       });
 
@@ -1578,8 +2060,9 @@
           showConfirmModal('Удалить запись?', `Запись «${p.title}» будет удалена.`, async () => {
             const paths = (p.attachments || []).map(a => a.storagePath);
             await deleteStoragePaths(paths);
-            await sb.from('posts').delete().eq('id', p.id);
-            showToast('Запись удалена', 'info');
+            const { error } = await sb.from('posts').delete().eq('id', p.id);
+            if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
+            else showToast('Запись удалена', 'info');
           });
         };
       });
@@ -1587,7 +2070,7 @@
       lucide.createIcons({ root: container });
     }
 
-    function renderPostRow(post) {
+    function renderPostRow(post, topic, subject) {
       if (post.is_locked && !isAdmin()) {
         return `
           <div class="p-4 sm:px-5 flex items-center gap-3 text-xs text-muted bg-elevated/20">
@@ -1613,7 +2096,7 @@
         iconStyle = 'bg-sky-500/15 text-sky-400 border-sky-500/25';
       }
 
-      const canDel = isAdmin() || (canWrite() && post.author_name === state.currentUser?.full_name);
+      const canModify = canEditPost(post, topic, subject);
 
       return `
         <div data-open-post="${post.id}" class="p-4 sm:px-5 hover:bg-elevated/35 transition flex items-center justify-between gap-3 cursor-pointer">
@@ -1636,13 +2119,18 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1 shrink-0">
+          <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+            ${canModify ? `
+              <button data-edit-post="${post.id}" title="Редактировать" class="p-1.5 rounded-lg text-muted hover:text-violet-400 hover:bg-violet-500/10 transition cursor-pointer">
+                ${PENCIL_SVG}
+              </button>
+            ` : ''}
             ${isAdmin() ? `
               <button data-lock-post="${post.id}" title="${post.is_locked ? 'Открыть' : 'Закрыть'}" class="p-1.5 rounded-lg text-muted hover:text-amber-400 hover:bg-amber-500/10 cursor-pointer">
                 <i data-lucide="${post.is_locked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
               </button>
             ` : ''}
-            ${canDel ? `
+            ${canModify ? `
               <button data-del-post="${post.id}" title="Удалить" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
@@ -1652,11 +2140,11 @@
       `;
     }
 
-    function openPostDetailModal(post) {
+    function openPostDetailModal(post, topic, subject) {
       const atts = Array.isArray(post.attachments) ? post.attachments : [];
       const images = atts.filter(a => (a.type || '').startsWith('image/'));
       const files = atts.filter(a => !(a.type || '').startsWith('image/'));
-      const canDel = isAdmin() || (canWrite() && post.author_name === state.currentUser?.full_name);
+      const canModify = canEditPost(post, topic, subject);
 
       openModal(`
         <div class="flex items-start justify-between gap-3 mb-4">
@@ -1708,14 +2196,20 @@
           ` : ''}
         </div>
 
-        <div class="mt-6 pt-4 border-t border-subtle flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+        <div class="mt-6 pt-4 border-t border-subtle flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            ${canModify ? `
+              <button id="pd-edit" title="Редактировать" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium text-violet-400 hover:bg-violet-500/10 inline-flex items-center gap-1.5 cursor-pointer">
+                ${PENCIL_SVG}
+                <span>Редактировать</span>
+              </button>
+            ` : ''}
             ${isAdmin() ? `
               <button id="pd-lock" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium text-amber-400 cursor-pointer">
                 ${post.is_locked ? 'Открыть доступ' : 'Закрыть доступ'}
               </button>
             ` : ''}
-            ${canDel ? `
+            ${canModify ? `
               <button id="pd-del" class="btn-ghost px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 cursor-pointer">
                 Удалить
               </button>
@@ -1731,27 +2225,40 @@
         img.onclick = () => openLightbox(img.dataset.lb);
       });
 
+      const editBtn = document.getElementById('pd-edit');
+      if (editBtn) {
+        editBtn.onclick = () => {
+          closeModal();
+          openPostEditorModal({ mode: 'edit', post });
+        };
+      }
+
       const lockBtn = document.getElementById('pd-lock');
       if (lockBtn) {
         lockBtn.onclick = async () => {
-          await sb.from('posts').update({ is_locked: !post.is_locked }).eq('id', post.id);
+          const { error } = await sb.from('posts').update({ is_locked: !post.is_locked }).eq('id', post.id);
           closeModal();
-          showToast(post.is_locked ? 'Доступ открыт' : 'Доступ закрыт', 'info');
+          if (error) showToast(formatErr(error, 'Ошибка обновления'), 'error');
+          else showToast(post.is_locked ? 'Доступ открыт' : 'Доступ закрыт', 'info');
         };
       }
+
       const delBtn = document.getElementById('pd-del');
       if (delBtn) {
         delBtn.onclick = () => {
           showConfirmModal('Удалить запись?', `Запись «${post.title}» будет удалена.`, async () => {
             await deleteStoragePaths(atts.map(a => a.storagePath));
-            await sb.from('posts').delete().eq('id', post.id);
-            showToast('Запись удалена', 'info');
+            const { error } = await sb.from('posts').delete().eq('id', post.id);
+            if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
+            else showToast('Запись удалена', 'info');
           });
         };
       }
     }
 
-    /* Catalog Creation Modals */
+    /* ---------------------------------------------------------
+       CATALOG CREATE & EDIT MODALS
+       --------------------------------------------------------- */
     function openCreateSubjectModal() {
       openModal(`
         <div class="flex items-center justify-between mb-4">
@@ -1761,7 +2268,7 @@
         <form id="form-subject" class="space-y-4">
           <div>
             <label class="block text-xs font-medium text-secondary mb-1.5">Название предмета</label>
-            <input id="sub-title" type="text" required placeholder="Например: Алгоритмизация и программирование" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="sub-title" type="text" required placeholder="Например: Информационное моделирование" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
           <div>
             <label class="block text-xs font-medium text-secondary mb-1.5">Описание (необязательно)</label>
@@ -1783,13 +2290,57 @@
           author_name: state.currentUser.full_name,
           is_locked: false
         }).select().single();
-        if (error) return showToast('Ошибка создания предмета', 'error');
+        if (error) return showToast(formatErr(error, 'Ошибка создания предмета'), 'error');
         closeModal();
         showToast('Предмет создан!', 'success');
         if (data) {
           state.selectedSubjectId = data.id;
           renderCatalog();
         }
+      };
+    }
+
+    function openEditSubjectModal(subject) {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Редактировать предмет</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-edit-subject" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Название предмета</label>
+            <input id="edit-sub-title" type="text" required value="${escapeHtml(subject.title)}" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Описание</label>
+            <textarea id="edit-sub-desc" rows="3" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm resize-none">${escapeHtml(subject.description || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-edit-subject').onsubmit = async (e) => {
+        e.preventDefault();
+        const newTitle = document.getElementById('edit-sub-title').value.trim();
+        const newDesc = document.getElementById('edit-sub-desc').value.trim();
+        if (!newTitle) return;
+
+        const { error } = await sb
+          .from('subjects')
+          .update({ title: newTitle, description: newDesc })
+          .eq('id', subject.id);
+
+        if (error) return showToast(formatErr(error, 'Ошибка сохранения'), 'error');
+
+        // Sync subject_title in linked Q&A questions
+        await sb.from('questions').update({ subject_title: newTitle }).eq('subject_id', subject.id);
+
+        closeModal();
+        showToast('Предмет обновлён!', 'success');
       };
     }
 
@@ -1824,9 +2375,44 @@
           author_name: state.currentUser.full_name,
           author_role: state.currentUser.role
         });
-        if (error) return showToast('Ошибка публикации', 'error');
+        if (error) return showToast(formatErr(error, 'Ошибка публикации'), 'error');
         closeModal();
         showToast('Объявление добавлено', 'success');
+      };
+    }
+
+    function openEditAnnouncementModal(ann) {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Редактировать объявление</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-edit-ann" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Заголовок</label>
+            <input id="edit-ann-title" type="text" required value="${escapeHtml(ann.title)}" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Текст</label>
+            <textarea id="edit-ann-content" rows="4" required class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm">${escapeHtml(ann.content || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-edit-ann').onsubmit = async (e) => {
+        e.preventDefault();
+        const { error } = await sb.from('announcements').update({
+          title: document.getElementById('edit-ann-title').value.trim(),
+          content: document.getElementById('edit-ann-content').value.trim()
+        }).eq('id', ann.id);
+        if (error) return showToast(formatErr(error, 'Ошибка сохранения'), 'error');
+        closeModal();
+        showToast('Объявление обновлено', 'success');
       };
     }
 
@@ -1839,7 +2425,7 @@
         <form id="form-topic" class="space-y-4">
           <div>
             <label class="block text-xs font-medium text-secondary mb-1.5">Название темы</label>
-            <input id="topic-title" type="text" required placeholder="Например: Лекция 1. Введение" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="topic-title" type="text" required placeholder="Например: Конспект за 03.12.26" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
@@ -1857,29 +2443,68 @@
           author_name: state.currentUser.full_name,
           is_locked: false
         }).select().single();
-        if (error) return showToast('Ошибка создания темы', 'error');
+        if (error) return showToast(formatErr(error, 'Ошибка создания темы'), 'error');
         if (data) state.openTopicIds.add(data.id);
         closeModal();
         showToast('Тема добавлена', 'success');
       };
     }
 
-    function openCreatePostModal(topicId) {
-      const pendingFiles = []; // Array of File objects
+    function openEditTopicModal(topic) {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Редактировать тему</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-edit-topic" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Название темы</label>
+            <input id="edit-topic-title" type="text" required value="${escapeHtml(topic.title)}" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-edit-topic').onsubmit = async (e) => {
+        e.preventDefault();
+        const newTitle = document.getElementById('edit-topic-title').value.trim();
+        if (!newTitle) return;
+
+        const { error } = await sb.from('topics').update({ title: newTitle }).eq('id', topic.id);
+        if (error) return showToast(formatErr(error, 'Ошибка сохранения темы'), 'error');
+
+        // Sync topic_title in linked Q&A questions
+        await sb.from('questions').update({ topic_title: newTitle }).eq('topic_id', topic.id);
+
+        closeModal();
+        showToast('Тема переименована!', 'success');
+      };
+    }
+
+    // Unified Modal for Creating & Editing Posts (with attachments + Ctrl+V)
+    function openPostEditorModal({ mode, topicId = null, post = null }) {
+      const isEdit = mode === 'edit' && post;
+      const existingAttachments = isEdit && Array.isArray(post.attachments) ? [...post.attachments] : [];
+      const removedStoragePaths = [];
+      const pendingFiles = [];
 
       openModal(`
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-bold text-primary">Добавить запись</h3>
+          <h3 class="text-lg font-bold text-primary">${isEdit ? 'Редактировать запись' : 'Добавить запись'}</h3>
           <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <form id="form-post" class="space-y-4">
           <div>
             <label class="block text-xs font-medium text-secondary mb-1.5">Заголовок</label>
-            <input id="post-title" type="text" required placeholder="Например: Конспект лекции / Презентация PDF" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="post-title" type="text" required value="${escapeHtml(isEdit ? post.title : '')}" placeholder="Например: Конспект лекции / Презентация PDF" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
           <div>
             <label class="block text-xs font-medium text-secondary mb-1.5">Текст / Заметка</label>
-            <textarea id="post-content" rows="4" placeholder="Введите текст или нажмите Ctrl+V, чтобы вставить скриншот..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+            <textarea id="post-content" rows="4" placeholder="Введите текст или нажмите Ctrl+V, чтобы вставить скриншот..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm">${escapeHtml(isEdit ? (post.content || '') : '')}</textarea>
           </div>
 
           <div id="post-dropzone" class="border border-dashed border-strong rounded-2xl p-4 text-center bg-elevated/30 hover:border-violet-500/50 transition cursor-pointer">
@@ -1889,39 +2514,66 @@
             <input id="post-file-input" type="file" multiple class="hidden" />
           </div>
 
-          <div id="post-files-preview" class="space-y-2 max-h-36 overflow-y-auto"></div>
+          <div id="post-files-preview" class="space-y-2 max-h-44 overflow-y-auto"></div>
 
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
             <button type="submit" id="post-submit-btn" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center gap-2">
-              <span>Сохранить</span>
+              <span>${isEdit ? 'Сохранить изменения' : 'Сохранить'}</span>
             </button>
           </div>
         </form>
       `, 'max-w-xl');
 
-      const renderPending = () => {
+      const renderAttachmentsList = () => {
         const wrap = document.getElementById('post-files-preview');
         if (!wrap) return;
-        wrap.innerHTML = pendingFiles.map((f, idx) => `
+
+        const oldHtml = existingAttachments.map((a, idx) => `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-elevated border border-subtle text-xs">
             <div class="flex items-center gap-2 min-w-0">
-              <i data-lucide="${f.type.startsWith('image/') ? 'image' : 'file'}" class="w-4 h-4 text-violet-400 shrink-0"></i>
-              <span class="truncate text-primary">${escapeHtml(f.name)}</span>
-              <span class="text-muted text-[10px] shrink-0">(${formatBytes(f.size)})</span>
+              <i data-lucide="${(a.type || '').startsWith('image/') ? 'image' : 'paperclip'}" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span class="truncate text-primary">${escapeHtml(a.name)}</span>
+              <span class="text-muted text-[10px] shrink-0">(${formatBytes(a.size)})</span>
             </div>
-            <button type="button" data-rm-f="${idx}" class="text-muted hover:text-rose-400 cursor-pointer">×</button>
+            <button type="button" data-rm-old="${idx}" title="Удалить вложение" class="text-muted hover:text-rose-400 px-1 cursor-pointer">×</button>
           </div>
         `).join('');
-        wrap.querySelectorAll('[data-rm-f]').forEach(b => {
-          b.onclick = () => { pendingFiles.splice(Number(b.dataset.rmF), 1); renderPending(); };
+
+        const newHtml = pendingFiles.map((f, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-violet-500/10 border border-violet-500/25 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="${(f.type || '').startsWith('image/') ? 'image' : 'file-plus'}" class="w-4 h-4 text-violet-400 shrink-0"></i>
+              <span class="truncate text-primary">${escapeHtml(f.name)}</span>
+              <span class="text-violet-300 text-[10px] shrink-0">(новый, ${formatBytes(f.size)})</span>
+            </div>
+            <button type="button" data-rm-new="${idx}" title="Убрать файл" class="text-muted hover:text-rose-400 px-1 cursor-pointer">×</button>
+          </div>
+        `).join('');
+
+        wrap.innerHTML = oldHtml + newHtml;
+
+        wrap.querySelectorAll('[data-rm-old]').forEach(b => {
+          b.onclick = () => {
+            const removed = existingAttachments.splice(Number(b.dataset.rmOld), 1)[0];
+            if (removed?.storagePath) removedStoragePaths.push(removed.storagePath);
+            renderAttachmentsList();
+          };
+        });
+        wrap.querySelectorAll('[data-rm-new]').forEach(b => {
+          b.onclick = () => {
+            pendingFiles.splice(Number(b.dataset.rmNew), 1);
+            renderAttachmentsList();
+          };
         });
         lucide.createIcons({ root: wrap });
       };
 
+      renderAttachmentsList();
+
       const addFiles = (fileList) => {
         Array.from(fileList || []).forEach(f => pendingFiles.push(f));
-        renderPending();
+        renderAttachmentsList();
       };
 
       const handlePaste = (e) => {
@@ -1933,7 +2585,7 @@
             if (blob) {
               const named = new File([blob], `Скриншот_${new Date().toLocaleTimeString('ru-RU').replace(/:/g, '-')}.png`, { type: blob.type });
               pendingFiles.push(named);
-              renderPending();
+              renderAttachmentsList();
               showToast('Скриншот добавлен из буфера!', 'success');
             }
           }
@@ -1957,34 +2609,49 @@
         e.preventDefault();
         const btn = document.getElementById('post-submit-btn');
         btn.disabled = true;
-        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Загрузка...</span>`;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Сохранение...</span>`;
         lucide.createIcons({ root: btn });
 
         try {
-          const uploaded = [];
+          const uploadedNew = [];
           for (const f of pendingFiles) {
             const meta = await uploadFileToStorage(f);
-            uploaded.push(meta);
+            uploadedNew.push(meta);
           }
 
-          const { error } = await sb.from('posts').insert({
-            topic_id: topicId,
-            title: document.getElementById('post-title').value.trim(),
-            content: document.getElementById('post-content').value.trim(),
-            author_name: state.currentUser.full_name,
-            author_role: state.currentUser.role,
-            attachments: uploaded,
-            is_locked: false
-          });
-          if (error) throw error;
+          const finalAttachments = [...existingAttachments, ...uploadedNew];
+          const titleVal = document.getElementById('post-title').value.trim();
+          const contentVal = document.getElementById('post-content').value.trim();
 
-          cleanup();
-          showToast('Запись успешно добавлена!', 'success');
+          if (isEdit) {
+            const { error } = await sb.from('posts').update({
+              title: titleVal,
+              content: contentVal,
+              attachments: finalAttachments
+            }).eq('id', post.id);
+            if (error) throw error;
+            await deleteStoragePaths(removedStoragePaths);
+            cleanup();
+            showToast('Запись обновлена!', 'success');
+          } else {
+            const { error } = await sb.from('posts').insert({
+              topic_id: topicId,
+              title: titleVal,
+              content: contentVal,
+              author_name: state.currentUser.full_name,
+              author_role: state.currentUser.role,
+              attachments: finalAttachments,
+              is_locked: false
+            });
+            if (error) throw error;
+            cleanup();
+            showToast('Запись успешно добавлена!', 'success');
+          }
         } catch (err) {
           console.error(err);
-          showToast('Ошибка загрузки файлов или сохранения', 'error');
+          showToast(formatErr(err, 'Ошибка сохранения записи'), 'error');
           btn.disabled = false;
-          btn.innerHTML = `<span>Сохранить</span>`;
+          btn.innerHTML = `<span>${isEdit ? 'Сохранить изменения' : 'Сохранить'}</span>`;
         }
       };
     }
@@ -2053,7 +2720,6 @@
     });
     document.getElementById('wb-pen-size').oninput = (e) => { state.wb.penSize = Number(e.target.value); };
 
-    // Zoom Controls (centered on cursor for wheel)
     wbViewport.addEventListener('wheel', (e) => {
       e.preventDefault();
       const rect = wbViewport.getBoundingClientRect();
@@ -2085,7 +2751,6 @@
       }
     });
 
-    // Image Upload & Ctrl+V Paste onto Whiteboard
     async function placeImageOnBoard(file) {
       if (!canWrite()) return showToast('У вас режим только чтения', 'warning');
       try {
@@ -2093,20 +2758,21 @@
         const meta = await uploadFileToStorage(file);
         const rect = wbViewport.getBoundingClientRect();
         const center = screenToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        await sb.from('board_items').insert({
+        const { error } = await sb.from('board_items').insert({
           type: 'image',
           x: Math.round(center.x - 140),
           y: Math.round(center.y - 100),
           width: 280,
           height: 200,
           content: meta.url,
-          color: meta.storagePath,
+          color: meta.storagePath || '',
           author_name: state.currentUser.full_name
         });
+        if (error) throw error;
         showToast('Картинка добавлена на доску!', 'success');
       } catch (err) {
         console.error(err);
-        showToast('Ошибка загрузки картинки', 'error');
+        showToast(formatErr(err, 'Ошибка загрузки картинки'), 'error');
       }
     }
 
@@ -2130,7 +2796,6 @@
       }
     });
 
-    // Pointer Events on Canvas
     let panStart = { x: 0, y: 0, panX: 0, panY: 0 };
     wbViewport.addEventListener('pointerdown', async (e) => {
       if (e.target.closest('.wb-item-card')) return;
@@ -2152,7 +2817,7 @@
       const pt = screenToWorld(e.clientX, e.clientY);
 
       if (state.wb.tool === 'sticky') {
-        await sb.from('board_items').insert({
+        const { error } = await sb.from('board_items').insert({
           type: 'sticky',
           x: Math.round(pt.x - 100),
           y: Math.round(pt.y - 80),
@@ -2162,21 +2827,23 @@
           color: state.wb.stickyColor,
           author_name: state.currentUser.full_name
         });
+        if (error) showToast(formatErr(error, 'Ошибка доски'), 'error');
         setWbTool('select');
       } else if (state.wb.tool === 'text') {
-        await sb.from('board_items').insert({
+        const { error } = await sb.from('board_items').insert({
           type: 'text',
           x: Math.round(pt.x - 80),
           y: Math.round(pt.y - 20),
-          width: 180,
+          width: 190,
           height: 44,
           content: 'Новая надпись',
-          color: '#7c3aed',
+          color: '#7c5cff',
           author_name: state.currentUser.full_name
         });
+        if (error) showToast(formatErr(error, 'Ошибка доски'), 'error');
         setWbTool('select');
       } else if (state.wb.tool === 'rect' || state.wb.tool === 'circle') {
-        await sb.from('board_items').insert({
+        const { error } = await sb.from('board_items').insert({
           type: state.wb.tool,
           x: Math.round(pt.x - 75),
           y: Math.round(pt.y - 55),
@@ -2185,6 +2852,7 @@
           color: state.wb.drawColor,
           author_name: state.currentUser.full_name
         });
+        if (error) showToast(formatErr(error, 'Ошибка доски'), 'error');
         setWbTool('select');
       } else if (state.wb.tool === 'draw') {
         state.wb.drawingStroke = {
@@ -2220,7 +2888,7 @@
         const stroke = state.wb.drawingStroke;
         state.wb.drawingStroke = null;
         if (stroke.points.length > 1) {
-          await sb.from('board_items').insert({
+          const { error } = await sb.from('board_items').insert({
             type: 'draw',
             x: 0,
             y: 0,
@@ -2230,6 +2898,7 @@
             points: stroke.points,
             author_name: state.currentUser.full_name
           });
+          if (error) showToast(formatErr(error, 'Ошибка сохранения линии'), 'error');
         }
         renderWhiteboardStrokes();
       }
@@ -2255,8 +2924,12 @@
       ctxBar.classList.remove('hidden');
       document.getElementById('wb-ctx-author').textContent = item.author_name || '';
 
-      const canModify = isAdmin() || (canWrite() && item.author_name === state.currentUser?.full_name);
+      const canModify = isAdmin() || (canWrite() && isOwn(item.author_name));
       document.getElementById('wb-ctx-delete').classList.toggle('hidden', !canModify);
+
+      const editBtn = document.getElementById('wb-ctx-edit');
+      const canEditText = canWrite() && ['sticky', 'text'].includes(item.type);
+      editBtn.classList.toggle('hidden', !canEditText);
 
       const colorsWrap = document.getElementById('wb-ctx-colors');
       if (canWrite() && ['sticky', 'rect', 'circle'].includes(item.type)) {
@@ -2266,7 +2939,8 @@
         `).join('');
         colorsWrap.querySelectorAll('[data-ctx-col]').forEach(b => {
           b.onclick = async () => {
-            await sb.from('board_items').update({ color: b.dataset.ctxCol }).eq('id', item.id);
+            const { error } = await sb.from('board_items').update({ color: b.dataset.ctxCol }).eq('id', item.id);
+            if (error) showToast(formatErr(error, 'Ошибка цвета'), 'error');
           };
         });
       } else {
@@ -2274,13 +2948,23 @@
       }
     }
 
+    document.getElementById('wb-ctx-edit').onclick = () => {
+      const card = wbItemsLayer.querySelector(`[data-id="${state.wb.selectedId}"]`);
+      const field = card?.querySelector('textarea, input');
+      if (field) {
+        field.focus();
+        field.select();
+      }
+    };
+
     document.getElementById('wb-ctx-delete').onclick = async () => {
       const item = state.board_items.find(i => i.id === state.wb.selectedId);
       if (!item) return;
       if (item.type === 'image' && item.color && item.color.startsWith('uploads/')) {
         await deleteStoragePaths([item.color]);
       }
-      await sb.from('board_items').delete().eq('id', item.id);
+      const { error } = await sb.from('board_items').delete().eq('id', item.id);
+      if (error) return showToast(formatErr(error, 'Ошибка удаления'), 'error');
       selectWbItem(null);
       showToast('Элемент удалён', 'info');
     };
@@ -2290,7 +2974,8 @@
       showConfirmModal('Очистить всю доску?', 'Все элементы на доске будут удалены для всех участников.', async () => {
         const imgPaths = state.board_items.filter(i => i.type === 'image' && i.color?.startsWith('uploads/')).map(i => i.color);
         await deleteStoragePaths(imgPaths);
-        await sb.from('board_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+        const { error } = await sb.from('board_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+        if (error) return showToast(formatErr(error, 'Ошибка очистки'), 'error');
         selectWbItem(null);
         showToast('Доска очищена', 'info');
       }, 'Очистить');
@@ -2304,7 +2989,7 @@
     function renderWhiteboardStrokes() {
       const strokes = state.board_items.filter(i => i.type === 'draw');
       let html = strokes.map(s => `
-        <path d="${pointsToPath(s.points)}" fill="none" stroke="${s.color || '#7c3aed'}" stroke-width="${s.width || 4}" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${pointsToPath(s.points)}" fill="none" stroke="${s.color || '#7c5cff'}" stroke-width="${s.width || 4}" stroke-linecap="round" stroke-linejoin="round" />
       `).join('');
       if (state.wb.drawingStroke && state.wb.drawingStroke.points.length > 1) {
         html += `<path d="${pointsToPath(state.wb.drawingStroke.points)}" fill="none" stroke="${state.wb.drawingStroke.color}" stroke-width="${state.wb.drawingStroke.width}" stroke-linecap="round" stroke-linejoin="round" />`;
@@ -2330,7 +3015,7 @@
         if (item.type === 'sticky') {
           const isDarkSticky = item.color === '#1e1e26';
           el.style.backgroundColor = item.color || '#fef08a';
-          el.style.color = isDarkSticky ? '#f4f4f5' : '#18181b';
+          el.style.color = isDarkSticky ? '#f4f4f6' : '#18181b';
           el.classList.add('rounded-2xl', 'p-3.5', 'shadow-xl', 'flex', 'flex-col', 'justify-between', 'border', 'border-black/15');
           el.innerHTML = `
             <textarea placeholder="Двойной клик для ввода..." class="w-full flex-1 bg-transparent resize-none outline-none text-xs font-medium leading-relaxed" style="color:inherit" ${!canWrite() ? 'readonly' : ''}>${escapeHtml(item.content || '')}</textarea>
@@ -2339,16 +3024,22 @@
           `;
           const ta = el.querySelector('textarea');
           ta.addEventListener('pointerdown', e => e.stopPropagation());
-          ta.addEventListener('change', () => sb.from('board_items').update({ content: ta.value }).eq('id', item.id));
+          ta.addEventListener('change', async () => {
+            const { error } = await sb.from('board_items').update({ content: ta.value }).eq('id', item.id);
+            if (error) showToast(formatErr(error, 'Ошибка сохранения стикера'), 'error');
+          });
         } else if (item.type === 'text') {
           el.classList.add('px-3', 'py-2', 'rounded-xl', 'bg-glass', 'border', 'border-subtle', 'shadow-md');
           el.innerHTML = `<input type="text" value="${escapeHtml(item.content || '')}" class="w-full bg-transparent outline-none text-sm font-semibold text-primary" ${!canWrite() ? 'readonly' : ''} />`;
           const inp = el.querySelector('input');
           inp.addEventListener('pointerdown', e => e.stopPropagation());
-          inp.addEventListener('change', () => sb.from('board_items').update({ content: inp.value }).eq('id', item.id));
+          inp.addEventListener('change', async () => {
+            const { error } = await sb.from('board_items').update({ content: inp.value }).eq('id', item.id);
+            if (error) showToast(formatErr(error, 'Ошибка сохранения текста'), 'error');
+          });
         } else if (item.type === 'rect' || item.type === 'circle') {
-          el.style.borderColor = item.color || '#7c3aed';
-          el.style.backgroundColor = `${item.color || '#7c3aed'}1e`;
+          el.style.borderColor = item.color || '#7c5cff';
+          el.style.backgroundColor = `${item.color || '#7c5cff'}1e`;
           el.classList.add(item.type === 'circle' ? 'rounded-full' : 'rounded-2xl', 'border-2');
           el.innerHTML = `<div class="wb-resize-handle"></div>`;
         } else if (item.type === 'image') {
@@ -2383,6 +3074,12 @@
           window.addEventListener('pointerup', onUp);
         });
 
+        // Double click focuses text
+        el.addEventListener('dblclick', () => {
+          const field = el.querySelector('textarea, input');
+          if (field && canWrite()) field.focus();
+        });
+
         // Corner Resize
         const handle = el.querySelector('.wb-resize-handle');
         if (handle) {
@@ -2414,7 +3111,7 @@
     }
 
     /* ---------------------------------------------------------
-       9. TAB 3: ВОПРОС-ОТВЕТ
+       9. TAB 3: ВОПРОС-ОТВЕТ (С РЕДАКТИРОВАНИЕМ ✏️)
        --------------------------------------------------------- */
     function renderQA() {
       const container = document.getElementById('tab-qa');
@@ -2465,7 +3162,7 @@
                   .filter(a => a.question_id === q.id)
                   .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
                 const isOpen = state.openQuestionIds.has(q.id);
-                const canDelQ = isAdmin() || (canWrite() && q.author_name === state.currentUser?.full_name);
+                const canModifyQ = canEditQuestion(q);
 
                 return `
                   <div class="card-surface rounded-2xl overflow-hidden">
@@ -2486,11 +3183,16 @@
                             <span>${formatDate(q.created_at)}</span>
                           </div>
                         </div>
-                        ${canDelQ ? `
-                          <button data-del-q="${q.id}" title="Удалить вопрос" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer shrink-0">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                          </button>
-                        ` : ''}
+                        <div class="flex items-center gap-1 shrink-0">
+                          ${canModifyQ ? `
+                            <button data-edit-q="${q.id}" title="Редактировать" class="p-1.5 rounded-lg text-muted hover:text-violet-400 hover:bg-violet-500/10 transition cursor-pointer">
+                              ${PENCIL_SVG}
+                            </button>
+                            <button data-del-q="${q.id}" title="Удалить вопрос" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer">
+                              <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                          ` : ''}
+                        </div>
                       </div>
 
                       <div class="mt-4 pt-3 border-t border-subtle">
@@ -2508,7 +3210,7 @@
                           ${qAnswers.length === 0 ? `
                             <div class="text-xs text-muted">Ответов пока нет. Напишите первый ответ ниже!</div>
                           ` : qAnswers.map(ans => {
-                            const canDelA = isAdmin() || (canWrite() && ans.author_name === state.currentUser?.full_name);
+                            const canModifyA = canEditAnswer(ans);
                             return `
                               <div class="p-3.5 rounded-xl bg-surface border border-subtle flex items-start justify-between gap-3">
                                 <div class="min-w-0 flex-1">
@@ -2519,10 +3221,15 @@
                                   </div>
                                   <p class="text-xs text-secondary whitespace-pre-line leading-relaxed">${linkifyText(ans.body)}</p>
                                 </div>
-                                ${canDelA ? `
-                                  <button data-del-ans="${ans.id}" class="p-1 rounded-lg text-muted hover:text-rose-400 cursor-pointer shrink-0" title="Удалить ответ">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                  </button>
+                                ${canModifyA ? `
+                                  <div class="flex items-center gap-1 shrink-0">
+                                    <button data-edit-ans="${ans.id}" title="Редактировать" class="p-1 rounded-lg text-muted hover:text-violet-400 hover:bg-violet-500/10 transition cursor-pointer">
+                                      ${PENCIL_SVG}
+                                    </button>
+                                    <button data-del-ans="${ans.id}" title="Удалить ответ" class="p-1 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer">
+                                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                  </div>
                                 ` : ''}
                               </div>
                             `;
@@ -2546,7 +3253,7 @@
       `;
 
       const btnAsk = document.getElementById('btn-ask-question');
-      if (btnAsk) btnAsk.onclick = openCreateQuestionModal;
+      if (btnAsk) btnAsk.onclick = () => openQuestionEditorModal(null);
       document.getElementById('qa-search-input').oninput = (e) => { state.qaSearch = e.target.value; renderQA(); };
       document.getElementById('qa-subject-select').onchange = (e) => { state.qaSubjectFilter = e.target.value; renderQA(); };
 
@@ -2576,19 +3283,35 @@
         };
       });
 
+      container.querySelectorAll('[data-edit-q]').forEach(b => {
+        b.onclick = () => {
+          const q = state.questions.find(x => x.id === b.dataset.editQ);
+          if (q) openQuestionEditorModal(q);
+        };
+      });
+
       container.querySelectorAll('[data-del-q]').forEach(b => {
         b.onclick = () => {
           showConfirmModal('Удалить вопрос?', 'Вопрос и все ответы будут удалены.', async () => {
-            await sb.from('questions').delete().eq('id', b.dataset.delQ);
-            showToast('Вопрос удалён', 'info');
+            const { error } = await sb.from('questions').delete().eq('id', b.dataset.delQ);
+            if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
+            else showToast('Вопрос удалён', 'info');
           });
+        };
+      });
+
+      container.querySelectorAll('[data-edit-ans]').forEach(b => {
+        b.onclick = () => {
+          const ans = state.answers.find(x => x.id === b.dataset.editAns);
+          if (ans) openEditAnswerModal(ans);
         };
       });
 
       container.querySelectorAll('[data-del-ans]').forEach(b => {
         b.onclick = async () => {
-          await sb.from('answers').delete().eq('id', b.dataset.delAns);
-          showToast('Ответ удалён', 'info');
+          const { error } = await sb.from('answers').delete().eq('id', b.dataset.delAns);
+          if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
+          else showToast('Ответ удалён', 'info');
         };
       });
 
@@ -2604,7 +3327,7 @@
             author_name: state.currentUser.full_name,
             author_role: state.currentUser.role
           });
-          if (error) return showToast('Ошибка отправки ответа', 'error');
+          if (error) return showToast(formatErr(error, 'Ошибка отправки ответа'), 'error');
           inp.value = '';
           state.openQuestionIds.add(form.dataset.replyForm);
           showToast('Ответ опубликован!', 'success');
@@ -2614,39 +3337,45 @@
       lucide.createIcons({ root: container });
     }
 
-    function openCreateQuestionModal() {
+    function openQuestionEditorModal(existingQ = null) {
+      const isEdit = Boolean(existingQ);
+      const initSid = isEdit ? (existingQ.subject_id || '') : '';
+      const initTid = isEdit ? (existingQ.topic_id || '') : '';
+      const initTopics = state.topics.filter(t => t.subject_id === initSid);
+
       openModal(`
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-bold text-primary">Задать вопрос</h3>
+          <h3 class="text-lg font-bold text-primary">${isEdit ? 'Редактировать вопрос' : 'Задать вопрос'}</h3>
           <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <form id="form-question" class="space-y-4">
           <div>
             <label class="block text-xs font-medium text-secondary mb-1.5">Заголовок вопроса</label>
-            <input id="q-title" type="text" required placeholder="Например: Вопрос по 3 лабораторной работе" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="q-title" type="text" required value="${escapeHtml(isEdit ? existingQ.title : '')}" placeholder="Например: Вопрос по 3 лабораторной работе" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
           <div>
             <label class="block text-xs font-medium text-secondary mb-1.5">Подробное описание</label>
-            <textarea id="q-body" rows="3" required placeholder="Опишите ваш вопрос..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+            <textarea id="q-body" rows="3" required placeholder="Опишите ваш вопрос..." class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm">${escapeHtml(isEdit ? existingQ.body : '')}</textarea>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-secondary mb-1.5">Закрепить предмет</label>
               <select id="q-sub" class="input-field w-full px-3 py-2 rounded-xl text-xs">
                 <option value="">Без предмета</option>
-                ${state.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.title)}</option>`).join('')}
+                ${state.subjects.map(s => `<option value="${s.id}" ${s.id === initSid ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}
               </select>
             </div>
             <div>
               <label class="block text-xs font-medium text-secondary mb-1.5">Закрепить тему</label>
               <select id="q-top" class="input-field w-full px-3 py-2 rounded-xl text-xs">
                 <option value="">Без темы</option>
+                ${initTopics.map(t => `<option value="${t.id}" ${t.id === initTid ? 'selected' : ''}>${escapeHtml(t.title)}</option>`).join('')}
               </select>
             </div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
-            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Опубликовать</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">${isEdit ? 'Сохранить' : 'Опубликовать'}</button>
           </div>
         </form>
       `, 'max-w-xl');
@@ -2668,24 +3397,65 @@
         const subObj = state.subjects.find(s => s.id === sid);
         const topObj = state.topics.find(t => t.id === tid);
 
-        const { error } = await sb.from('questions').insert({
+        const payload = {
           title: document.getElementById('q-title').value.trim(),
           body: document.getElementById('q-body').value.trim(),
           subject_id: sid,
           topic_id: tid,
           subject_title: subObj ? subObj.title : '',
-          topic_title: topObj ? topObj.title : '',
-          author_name: state.currentUser.full_name,
-          author_role: state.currentUser.role
-        });
-        if (error) return showToast('Ошибка публикации вопроса', 'error');
+          topic_title: topObj ? topObj.title : ''
+        };
+
+        if (isEdit) {
+          const { error } = await sb.from('questions').update(payload).eq('id', existingQ.id);
+          if (error) return showToast(formatErr(error, 'Ошибка сохранения вопроса'), 'error');
+          closeModal();
+          showToast('Вопрос обновлён!', 'success');
+        } else {
+          const { error } = await sb.from('questions').insert({
+            ...payload,
+            author_name: state.currentUser.full_name,
+            author_role: state.currentUser.role
+          });
+          if (error) return showToast(formatErr(error, 'Ошибка публикации вопроса'), 'error');
+          closeModal();
+          showToast('Вопрос опубликован!', 'success');
+        }
+      };
+    }
+
+    function openEditAnswerModal(ans) {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Редактировать ответ</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-edit-ans" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Текст ответа</label>
+            <textarea id="edit-ans-body" rows="4" required class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm">${escapeHtml(ans.body || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-edit-ans').onsubmit = async (e) => {
+        e.preventDefault();
+        const { error } = await sb.from('answers').update({
+          body: document.getElementById('edit-ans-body').value.trim()
+        }).eq('id', ans.id);
+        if (error) return showToast(formatErr(error, 'Ошибка сохранения ответа'), 'error');
         closeModal();
-        showToast('Вопрос опубликован!', 'success');
+        showToast('Ответ обновлён!', 'success');
       };
     }
 
     /* ---------------------------------------------------------
-       10. TAB 4: УЧАСТНИКИ (ADMIN ACCESS CONTROL)
+       10. TAB 4: УЧАСТНИКИ (С РЕДАКТИРОВАНИЕМ ПРОФИЛЯ ДЛЯ АДМИНА ✏️)
        --------------------------------------------------------- */
     function renderMembers() {
       const container = document.getElementById('tab-members');
@@ -2728,37 +3498,48 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${list.map(u => {
+              const blocked = isBlockedStatus(u.status);
               let statusBadge = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">Активен</span>`;
               if (u.status === 'readonly') statusBadge = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25">Только чтение</span>`;
-              if (u.status === 'banned') statusBadge = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25">Заблокирован</span>`;
+              if (blocked) statusBadge = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25">Заблокирован</span>`;
 
               return `
                 <div class="card-surface rounded-2xl p-4 flex flex-col justify-between gap-4">
-                  <div class="flex items-start gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center font-bold text-sm shrink-0">
-                      ${getInitials(u.full_name)}
-                    </div>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-sm font-bold text-primary truncate">${escapeHtml(u.full_name)}</span>
-                        ${u.id === state.currentUser?.id ? `<span class="text-[10px] text-muted">(Вы)</span>` : ''}
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0 flex-1">
+                      <div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center font-bold text-sm shrink-0">
+                        ${getInitials(u.full_name)}
                       </div>
-                      <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                        ${getRoleBadgeHtml(u.role)}
-                        ${statusBadge}
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-sm font-bold text-primary truncate">${escapeHtml(u.full_name)}</span>
+                          ${u.id === state.currentUser?.id ? `<span class="text-[10px] text-muted">(Вы)</span>` : ''}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                          ${getRoleBadgeHtml(u.role)}
+                          ${statusBadge}
+                        </div>
+                        <div class="text-[11px] text-muted mt-1.5">Регистрация: ${formatDate(u.created_at)}</div>
                       </div>
-                      <div class="text-[11px] text-muted mt-1.5">Регистрация: ${formatDate(u.created_at)}</div>
                     </div>
+
+                    ${isAdmin() ? `
+                      <button data-edit-user="${u.id}" title="Редактировать" class="p-1.5 rounded-lg text-muted hover:text-violet-400 hover:bg-violet-500/10 transition cursor-pointer shrink-0">
+                        ${PENCIL_SVG}
+                      </button>
+                    ` : ''}
                   </div>
 
-                  ${isAdmin() && u.role !== 'admin' ? `
+                  ${isAdmin() && u.id !== state.currentUser?.id ? `
                     <div class="pt-3 border-t border-subtle flex flex-wrap items-center justify-between gap-2">
                       <div class="flex flex-wrap items-center gap-1.5">
-                        <button data-set-status="${u.id}" data-st="active" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'active' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'btn-ghost text-secondary'}">Активен</button>
-                        <button data-set-status="${u.id}" data-st="readonly" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'readonly' ? 'bg-amber-500/20 text-amber-400 border-amber-500/30' : 'btn-ghost text-secondary'}">Только чтение</button>
-                        <button data-set-status="${u.id}" data-st="banned" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'banned' ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' : 'btn-ghost text-secondary'}">Заблокирован</button>
+                        ${u.role !== 'admin' ? `
+                          <button data-set-status="${u.id}" data-st="active" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'active' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'btn-ghost text-secondary'}">Активен</button>
+                          <button data-set-status="${u.id}" data-st="readonly" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${u.status === 'readonly' ? 'bg-amber-500/20 text-amber-400 border-amber-500/30' : 'btn-ghost text-secondary'}">Только чтение</button>
+                          <button data-set-status="${u.id}" data-st="blocked" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer border transition ${blocked ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' : 'btn-ghost text-secondary'}">Заблокирован</button>
+                        ` : `<span class="text-[11px] text-muted">Администратор портала</span>`}
                       </div>
-                      <button data-del-user="${u.id}" title="Удалить из списка" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
+                      <button data-del-user="${u.id}" title="Удалить профиль" class="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                       </button>
                     </div>
@@ -2774,26 +3555,85 @@
       container.querySelectorAll('[data-m-filter]').forEach(b => {
         b.onclick = () => { state.membersRoleFilter = b.dataset.mFilter; renderMembers(); };
       });
+      container.querySelectorAll('[data-edit-user]').forEach(b => {
+        b.onclick = () => {
+          const u = state.portal_users.find(x => x.id === b.dataset.editUser);
+          if (u) openEditMemberModal(u);
+        };
+      });
       container.querySelectorAll('[data-set-status]').forEach(b => {
         b.onclick = async () => {
           const { error } = await sb.from('portal_users').update({ status: b.dataset.st }).eq('id', b.dataset.setStatus);
-          if (error) showToast('Ошибка обновления статуса', 'error');
+          if (error) showToast(formatErr(error, 'Ошибка обновления статуса'), 'error');
           else showToast('Статус пользователя обновлён', 'success');
         };
       });
       container.querySelectorAll('[data-del-user]').forEach(b => {
         b.onclick = () => {
-          showConfirmModal('Удалить участника?', 'Пользователь будет удалён из списка участников.', async () => {
-            await sb.from('portal_users').delete().eq('id', b.dataset.delUser);
-            showToast('Участник удалён', 'info');
+          const u = state.portal_users.find(x => x.id === b.dataset.delUser);
+          showConfirmModal('Удалить участника?', `Профиль «${u?.full_name || ''}» будет удалён из списка участников.`, async () => {
+            const { error } = await sb.from('portal_users').delete().eq('id', b.dataset.delUser);
+            if (error) showToast(formatErr(error, 'Ошибка удаления'), 'error');
+            else showToast('Участник удалён', 'info');
           });
         };
       });
       lucide.createIcons({ root: container });
     }
 
+    function openEditMemberModal(user) {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-primary">Редактировать участника</h3>
+          <button id="m-close" class="p-1 text-muted hover:text-primary cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="form-edit-member" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">ФИО или ник</label>
+            <input id="edit-member-name" type="text" required value="${escapeHtml(user.full_name)}" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Роль</label>
+            <select id="edit-member-role" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm">
+              <option value="student" ${user.role === 'student' ? 'selected' : ''}>Ученик</option>
+              <option value="teacher" ${user.role === 'teacher' ? 'selected' : ''}>Преподаватель</option>
+              <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Админ</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="m-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Отмена</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `, 'max-w-sm');
+
+      document.getElementById('m-close').onclick = closeModal;
+      document.getElementById('m-cancel').onclick = closeModal;
+      document.getElementById('form-edit-member').onsubmit = async (e) => {
+        e.preventDefault();
+        const newName = normalizeName(document.getElementById('edit-member-name').value);
+        const newRole = document.getElementById('edit-member-role').value;
+        if (newName.length < 2) return showToast('Имя слишком короткое', 'warning');
+
+        // Prevent duplicate name with another profile
+        const conflict = state.portal_users.find(u => u.id !== user.id && nameKey(u.full_name) === nameKey(newName));
+        if (conflict) {
+          return showToast(`Профиль «${conflict.full_name}» уже существует`, 'warning');
+        }
+
+        const { error } = await sb
+          .from('portal_users')
+          .update({ full_name: newName, role: newRole })
+          .eq('id', user.id);
+
+        if (error) return showToast(formatErr(error, 'Ошибка сохранения профиля'), 'error');
+        closeModal();
+        showToast('Профиль участника обновлён!', 'success');
+      };
+    }
+
     /* ---------------------------------------------------------
-       11. GLOBAL MODAL/LIGHTBOX & BOOTSTRAP
+       11. GLOBAL MODAL/LIGHTBOX & SESSION BOOTSTRAP
        --------------------------------------------------------- */
     document.getElementById('modal-root').onclick = (e) => { if (e.target.id === 'modal-root') closeModal(); };
     document.getElementById('lightbox-close').onclick = () => document.getElementById('lightbox').classList.add('hidden');
@@ -2802,18 +3642,54 @@
     (async function boot() {
       applyTheme(state.theme);
       lucide.createIcons();
+
       try {
-        const saved = localStorage.getItem('portal_session');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && parsed.id && parsed.full_name && parsed.role) {
-            state.currentUser = parsed;
-            await enterApp();
+        // Restore session by user.id (also migrate legacy portal_session if present)
+        let savedId = localStorage.getItem('portal_user_id');
+        if (!savedId) {
+          const legacy = localStorage.getItem('portal_session');
+          if (legacy) {
+            const parsed = JSON.parse(legacy);
+            if (parsed?.id) {
+              savedId = parsed.id;
+              localStorage.setItem('portal_user_id', savedId);
+            }
+            localStorage.removeItem('portal_session');
           }
         }
-      } catch (e) {
-        localStorage.removeItem('portal_session');
+
+        if (savedId) {
+          const { data: userRow, error } = await sb
+            .from('portal_users')
+            .select('*')
+            .eq('id', savedId)
+            .maybeSingle();
+
+          if (error) throw error;
+
+          if (!userRow) {
+            localStorage.removeItem('portal_user_id');
+          } else if (isBlockedStatus(userRow.status) && userRow.role !== 'admin') {
+            logout('Ваш аккаунт ограничен администратором.');
+            return;
+          } else {
+            state.currentUser = {
+              id: userRow.id,
+              full_name: userRow.full_name,
+              role: userRow.role,
+              status: userRow.status
+            };
+            await enterApp();
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Session restore error:', err);
+        showToast(formatErr(err, 'Не удалось восстановить сессию'), 'warning');
       }
+
+      // Preload profiles for instant autocomplete on login screen
+      await fetchKnownProfiles();
     })();
   </script>
 </body>
